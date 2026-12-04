@@ -1,0 +1,7 @@
+{
+  // CloseBook sales page — closebookhq.com
+  "name": "tight-hall-075e",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "closebookhq.com", "custom_domain": true }]
+}

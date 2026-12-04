@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloseBook — monthly close portal</title>
+<link rel="canonical" href="https://closebookhq.com/">
+<meta name="description" content="CloseBook gives CPA firms and their business clients one shared monthly checklist. AI files statements automatically, so nobody chases anybody.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, practical — written for busy owners and CPAs
+   IDEA: the month-end checklist that ticks itself off
+   PICTURE: the live product — a client's to-do list with the AI filing a statement
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk headlines, Inter text
+   LAYOUT: headline left, mint product panel right; bands alternate white and soft; pricing as four columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f0f);--ink:light-dark(#111312,#f1f2f1);--mut:light-dark(#59605c,#9aa19e);--line:light-dark(#e3e7e4,#262928);--soft:light-dark(#f4f7f5,#161817);--mint:#b8f5d0;--mintd:light-dark(#0f6b3d,#b8f5d0);--red:light-dark(#c8322f,#ff7a72);--blue:light-dark(#1f5fbf,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.02em}h2{font-size:clamp(30px,3.8vw,44px);letter-spacing:-.01em}h3{font-size:21px;line-height:1.2}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,104px) 0}.soft{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font:600 16px Inter,sans-serif}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font:700 21px "Space Grotesk",sans-serif;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--mint);color:#111;display:grid;place-items:center;font-style:normal;font-size:16px}
+.logo small{font:500 13px Inter;color:var(--mut)}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}.links a{text-decoration:none;color:var(--mut)}.links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero p.lead{font-size:clamp(18px,1.6vw,20px);color:var(--mut);margin:20px 0 28px;max-width:34em}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}.fine{font-size:14px;color:var(--mut);margin-top:14px}
+.stage{background:var(--mint);border-radius:28px;padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 76px;position:relative;color:#111}
+.app{background:#fff;border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;font-size:14px}
+.app header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e8ece9}
+.app header b{font:700 16px "Space Grotesk",sans-serif}.app header span{font-size:13px;color:#59605c}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid #eef1ef}
+.r:first-of-type{border-top:0}.r .t{font-weight:600;overflow-wrap:anywhere}.r .s{font-size:12.5px;color:#59605c}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #e3e7e4;white-space:nowrap}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-fix{color:#c8322f}.c-send{color:#59605c}.c-sent{color:#1f5fbf}.c-ok{color:#0f6b3d;background:#e6fbef}
+.due{font-size:12.5px;color:#59605c;white-space:nowrap}.due.late{color:#c8322f;font-weight:600}
+.ai{position:absolute;right:-10px;bottom:-22px;background:#111;color:#fff;border-radius:14px;padding:12px 16px;font-size:13.5px;max-width:300px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);animation:pop .6s 1s both}
+.ai b{color:var(--mint)}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ai{animation:none}}
+.kicker{font-weight:600;color:var(--mintd);margin-bottom:12px;font-size:15px}
+.intro{max-width:44em;margin-bottom:clamp(28px,4vw,44px)}.intro p{color:var(--mut);margin-top:14px;font-size:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px);background:var(--bg)}
+.card h3{margin-bottom:14px}.card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.card li{padding-left:28px;position:relative}.pain li:before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:700}
+.gain li:before{content:"✓";position:absolute;left:0;color:var(--mintd);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.stat{background:var(--ink);color:var(--bg);border-radius:20px;padding:24px}.stat .num{font-size:clamp(40px,5vw,56px);color:var(--mint)}
+.stat p{margin-top:8px;font-size:15px}.stat small{display:block;margin-top:10px;font-size:13px;opacity:.7}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:18px}.step .n{font:700 15px "Space Grotesk";background:var(--mint);color:#111;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
+.step p{color:var(--mut);margin-top:8px;font-size:16px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.way{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}.way b{display:block;font:700 18px "Space Grotesk";margin-bottom:4px}.way span{color:var(--mut);font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.f{padding:22px;border:1px solid var(--line);border-radius:18px}.f h3{font-size:19px;margin-bottom:8px}.f p{color:var(--mut);font-size:16px}
+.f .ic{width:40px;height:40px;border-radius:10px;background:var(--mint);color:#111;display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.signin{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:28px;max-width:420px;justify-self:center;width:100%;box-shadow:0 24px 50px -30px rgba(0,0,0,.3)}
+.signin .fld{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 14px;color:var(--mut);font-size:15px}
+.code{display:flex;gap:8px;margin:8px 0 16px}.code span{flex:1;aspect-ratio:1/1.15;max-width:48px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font:700 22px "Space Grotesk"}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;margin:0 0 24px}
+.toggle button{border:0;background:none;min-height:40px;padding:0 16px;border-radius:9px;font:600 15px Inter;color:var(--ink);cursor:pointer}.toggle button.on{background:var(--ink);color:var(--bg)}
+.save{font-size:13px;color:var(--mintd);margin-left:4px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.plan.best{border:2px solid var(--ink);position:relative}.plan.best:after{content:"Most popular";position:absolute;top:-13px;left:22px;background:var(--mint);color:#111;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:20px}.plan .who{color:var(--mut);font-size:15px;min-height:3em}
+.price .num{font-size:46px;display:block;line-height:1}.price small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;flex:1}.plan li{padding-left:24px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--mintd);font-weight:700}
+.plan .btn{width:100%}
+.offer{margin-top:22px;background:var(--ink);color:var(--bg);border-radius:18px;padding:20px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.offer b{color:var(--mint)}
+.vs{margin-top:16px;font-size:14px;color:var(--mut)}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:8px}
+.sec div{padding:14px 0;border-top:1px solid var(--line)}.sec b{display:block}.sec span{color:var(--mut);font-size:15.5px}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:500 24px "Space Grotesk";line-height:1}details[open] summary:after{content:"−"}
+details p{color:var(--mut);margin-top:10px;max-width:60em}
+.final{background:var(--mint);color:#111;border-radius:28px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.final p{margin-top:12px;font-size:18px}
+form.wl{display:grid;gap:10px}form.wl input{min-height:52px;border-radius:12px;border:1px solid #111;padding:0 16px;font:16px Inter;background:#fff;color:#111}
+form.wl .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+form.wl .btn{background:#111;color:#fff;border-color:#111;min-height:52px}
+.thanks{font-weight:600}
+footer{padding:36px 0 48px;color:var(--mut);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.stage{padding-bottom:clamp(20px,3vw,36px)}.links{display:none}nav .wrap{flex-wrap:nowrap}nav .btn{margin-left:auto;white-space:nowrap}.hero,.split,.final{grid-template-columns:1fr}.ai{position:relative;right:auto;bottom:auto;margin:14px 0 0 auto}}
+@media(max-width:640px){.logo small{display:none}.two,.stats,.steps,.feat,.ways,.plans,.sec{grid-template-columns:1fr}form.wl .row{grid-template-columns:1fr}.r{grid-template-columns:minmax(0,1fr) auto}.r .chip{grid-column:1/-1;justify-self:start}}
+</style></head><body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>✓</i><span>CloseBook <small>by TechyChef</small></span></a>
+  <div class="links"><a href="#how">How it works</a><a href="#cpa">For CPAs</a><a href="#owners">For businesses</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://app.closebookhq.com/#try" target="_blank" rel="noopener">Live demo</a></div>
+  <a class="btn pri" href="#start">Get early access</a>
+</div></nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <div class="kicker">The monthly close portal for CPAs and their clients</div>
+    <h1>Stop chasing statements. Start closing months.</h1>
+    <p class="lead">CloseBook gives your CPA firm and every business client one shared checklist. Clients see exactly what's left to send. Statements arrive on their own, AI files them, and your team just clicks Accept.</p>
+    <div class="ctas"><a class="btn pri" href="#start">Get early access</a><a class="btn" href="https://app.closebookhq.com/#try" target="_blank" rel="noopener">Try the live demo</a></div>
+    <p class="fine">Free for your clients. Unlimited staff on every firm plan. The demo opens with sample accounts; no sign-up needed.</p>
+  </div>
+  <div class="stage" aria-label="Product preview: a client's to-do list">
+    <div class="app">
+      <header><b>Tony's to-dos · November</b><span>3 businesses</span></header>
+      <div class="r"><span class="chip c-fix">Fix &amp; resend</span><div><div class="t">Capital One ••8841 statement</div><div class="s">CPA: pages 3–4 are missing</div></div><span class="due">Dec 10</span></div>
+      <div class="r"><span class="chip c-send">To send</span><div><div class="t">Toast sales — week of Nov 23</div><div class="s">Chef Tony's Fresh Seafood</div></div><span class="due late">3 days late</span></div>
+      <div class="r"><span class="chip c-send">To send</span><div><div class="t">Payroll register &amp; tax summary</div><div class="s">Hemi Pizza</div></div><span class="due">Dec 10</span></div>
+      <div class="r"><span class="chip c-sent">CPA reviewing</span><div><div class="t">Operating checking ••1182</div><div class="s">Arrived automatically from the bank</div></div><span class="due">Dec 10</span></div>
+      <div class="r"><span class="chip c-ok">Accepted</span><div><div class="t">Amex business card ••2007</div><div class="s">Forwarded by email · filed by AI</div></div><span class="due">Done</span></div>
+    </div>
+    <div class="ai">✦ <b>AI filed it:</b> Amex ••2007 statement, Nov 1–30, all pages present. Matched to the checklist.</div>
+  </div>
+</header>
+
+<section class="band soft" id="why"><div class="wrap">
+  <div class="intro"><div class="kicker">The problem</div><h2>Month-end paperwork is broken on both sides of the desk.</h2>
+  <p>Business owners lose track of what they still owe. CPAs lose hours asking for it. Everyone ends up digging through email threads to find one PDF.</p></div>
+  <div class="two">
+    <div class="card pain" id="owners-pain"><h3>If you run a business</h3><ul>
+      <li>You never know what your CPA is still waiting on until they ask again</li>
+      <li>Statements live in five inboxes, three bank sites and a shoebox</li>
+      <li>Every portal wants a new password you'll forget by next month</li>
+      <li>You find out something was wrong weeks later, at tax time</li></ul></div>
+    <div class="card pain"><h3>If you run a CPA firm</h3><ul>
+      <li>Your team spends its week sending "just following up" emails</li>
+      <li>Files arrive unnamed, incomplete, or in the wrong month</li>
+      <li>Client sign-up and password resets eat into billable time</li>
+      <li>You can't close the month until the last statement shows up</li></ul></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">69%</div><p>of U.S. accountants say they spend too much time gathering client documents.</p><small>Canopy study of 150 accountants, 2022</small></div>
+    <div class="stat"><div class="num">#1</div><p>challenge named by U.S. accounting firms: late and unprepared clients.</p><small>Wolters Kluwer survey of 1,983 firms, 2022</small></div>
+    <div class="stat"><div class="num">0</div><p>passwords your clients need to remember. CloseBook signs them in with a one-time code.</p><small>How CloseBook works</small></div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <div class="intro"><div class="kicker">How it works</div><h2>Set it up once. It runs every month.</h2></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>The CPA builds the checklist</h3><p>Bank, card, payroll, sales tax, vendor statements. Monthly or weekly. Set it once per client and it repeats.</p></div>
+    <div class="step"><div class="n">2</div><h3>The client gets one to-do list</h3><p>Every business they own, in one sortable list with due dates. Late items turn red. Nothing to figure out.</p></div>
+    <div class="step"><div class="n">3</div><h3>Documents come in, AI files them</h3><p>It reads each file, finds the account and the month, ticks the right line, and flags missing pages.</p></div>
+    <div class="step"><div class="n">4</div><h3>Accept, close, deliver</h3><p>The CPA accepts or sends back with a note, closes the month, and posts the P&amp;L to the client's vault.</p></div>
+  </div>
+  <div class="ways">
+    <div class="way"><b>Upload</b><span>Drag a file onto the line, or snap a photo on a phone.</span></div>
+    <div class="way"><b>Email it in</b><span>Each business gets its own inbox address. Point statement emails there, or just forward them.</span></div>
+    <div class="way"><b>Auto-pull</b><span>Connect the bank, POS and payroll once. Statements show up by themselves.</span></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="cpa"><div class="wrap">
+  <div class="intro"><div class="kicker">For CPA firms</div><h2>Your team stops chasing and starts reviewing.</h2></div>
+  <div class="feat">
+    <div class="f"><div class="ic">✦</div><h3>AI that files for you</h3><p>Every incoming document is identified, dated and matched to the checklist. You review exceptions, not inboxes.</p></div>
+    <div class="f"><div class="ic">!</div><h3>Catches problems early</h3><p>Missing pages, wrong month or a balance that doesn't carry forward gets flagged the day it arrives, not at year-end.</p></div>
+    <div class="f"><div class="ic">↻</div><h3>Reminders that chase for you</h3><p>Clients get a nudge for only what's missing, with a link straight to the upload button.</p></div>
+    <div class="f"><div class="ic">▤</div><h3>Every month, filed</h3><p>Closed months lock into a vault with the statements, P&amp;L, balance sheet and reconciliations together.</p></div>
+    <div class="f"><div class="ic">◎</div><h3>One screen for every client</h3><p>See who owes what, what's waiting on you, and who's ready to close, across your whole client list.</p></div>
+    <div class="f"><div class="ic">Aa</div><h3>Your brand, not ours</h3><p>Clients see your firm's name and color on their portal. CloseBook stays in the background.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="owners"><div class="wrap split">
+  <div>
+    <div class="kicker">For business owners</div><h2>Know exactly what your CPA needs. Then forget about it.</h2>
+    <div class="card gain" style="margin-top:24px;border:0;padding:0"><ul>
+      <li>One list for every business you own, sorted by what's due first</li>
+      <li>When your CPA accepts something, it comes off your list</li>
+      <li>Forward a statement email and you're done; AI handles the rest</li>
+      <li>Connect your bank once and those lines check themselves off</li>
+      <li>Every past month's statements and P&amp;L, one tap away</li>
+      <li>Always free for clients. Your CPA covers it.</li></ul></div>
+  </div>
+  <div class="signin" aria-label="Sign-in preview">
+    <div style="font-weight:600;font-size:14px;color:var(--mut)">Your CPA firm · secure portal</div>
+    <h3 style="font-size:28px;margin:8px 0 6px">Check your email</h3>
+    <p style="color:var(--mut);font-size:15px">We sent a 6-digit code to t•••@yourbusiness.com</p>
+    <div class="code" aria-hidden="true"><span>2</span><span>4</span><span>6</span><span>8</span><span>1</span><span>0</span></div>
+    <div class="btn pri" style="width:100%">Sign in</div>
+    <p style="font-size:14px;color:var(--mut);margin-top:14px">No passwords to forget. One login covers every business you own.</p>
+  </div>
+</div></section>
+
+<section class="band soft" id="pricing"><div class="wrap">
+  <div class="intro"><div class="kicker">Pricing</div><h2>Priced per firm, not per seat.</h2>
+  <p>Practice-management suites commonly charge $59 to $149 per staff member every month. CloseBook does one job extremely well, includes unlimited staff, and is always free for your clients.</p></div>
+  <div class="toggle" role="group" aria-label="Billing period"><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly <span class="save">2 months free</span></button></div>
+  <div class="plans" id="plans"></div>
+  <div class="offer"><div><b>Founding firm offer:</b> the first 25 firms get 50% off for their first year and a direct line to the people building it.</div><a class="btn" href="#start" style="background:var(--mint);color:#111;border-color:var(--mint)">Claim a spot</a></div>
+  <p class="vs">Bank auto-pull is an add-on at $3 per connected bank account per month, because each statement pull has a real cost. Prices in USD.</p>
+</div></section>
+
+<section class="band" id="security"><div class="wrap split" style="align-items:start">
+  <div><div class="kicker">Security</div><h2>Built for bank statements from day one.</h2>
+  <p style="color:var(--mut);margin-top:14px;font-size:18px">Your clients' financial records deserve more than an email attachment. Here's how CloseBook protects them.</p></div>
+  <div class="sec">
+    <div><b>Firm-only access</b><span>A firm sees only its own clients. A client sees only their own businesses.</span></div>
+    <div><b>Two-step sign-in</b><span>Every sign-in needs a one-time code sent to the user.</span></div>
+    <div><b>Encrypted storage</b><span>Files are encrypted at rest and in transit, opened only through short-lived links.</span></div>
+    <div><b>Approved senders</b><span>The email inbox only files mail from senders you approve. Everything else is held for review.</span></div>
+    <div><b>Read-only bank links</b><span>Bank connections can fetch statements. They can never move money.</span></div>
+    <div><b>Full activity log</b><span>See who uploaded, accepted or opened every document, and when.</span></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="faq"><div class="wrap" style="max-width:900px">
+  <h2 style="margin-bottom:24px">Questions</h2>
+  <details><summary>Do my clients have to pay?</summary><p>No. Clients are always free. The firm subscribes, and every client gets a portal with the firm's name on it.</p></details>
+  <details><summary>We already use a practice-management suite. Do we have to switch?</summary><p>No. CloseBook focuses on one job: collecting monthly documents and closing the month. Many firms will run it next to the tools they already use for tax returns, billing and workflow.</p></details>
+  <details><summary>What if my CPA isn't on CloseBook?</summary><p>The Business plan lets an owner keep their own monthly checklist and vault, then invite their CPA in for free whenever they're ready.</p></details>
+  <details><summary>How does the AI know where a document goes?</summary><p>It reads the document, identifies the institution, the last four digits of the account and the statement period, then matches it to the client's checklist. Anything it isn't sure about goes to a person to check.</p></details>
+  <details><summary>Which banks connect automatically?</summary><p>Bank auto-pull works through a read-only bank data provider and covers many major U.S. banks and credit unions. Credit cards, vendors and payroll come in through the email inbox or a direct app connection.</p></details>
+  <details><summary>How long does setup take?</summary><p>Add a client, pick the items you need each month, and send them their link. The checklist repeats from then on.</p></details>
+</div></section>
+
+<section class="band" id="start"><div class="wrap">
+  <div class="final">
+    <div><h2>Close next month without sending a single "just following up."</h2>
+    <p>We're onboarding a small group of founding firms now. Leave your details and we'll set up a live walkthrough with your own checklist.</p><p style="margin-top:16px"><a class="btn" href="https://app.closebookhq.com/#try" target="_blank" rel="noopener" style="background:#fff;color:#111;border-color:#111">Or try the live demo now</a></p></div>
+    <form class="wl" id="wl" novalidate>
+      <!-- Connect this form to your CRM (for example a GoHighLevel form or webhook) before going live. -->
+      <div class="row"><input name="name" placeholder="Your name" aria-label="Your name" required><input name="firm" placeholder="Firm or business name" aria-label="Firm or business name"></div>
+      <input name="email" type="email" placeholder="Work email" aria-label="Work email" required>
+      <div class="row"><input name="clients" inputmode="numeric" placeholder="How many business clients?" aria-label="How many business clients"><input name="phone" type="tel" placeholder="Phone (optional)" aria-label="Phone"></div>
+      <button class="btn">Get early access</button>
+      <div class="thanks" id="thanks" role="status"></div>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 CloseBook by TechyChef · closebookhq.com</span><span><a href="#pricing">Pricing</a> · <a href="#security">Security</a> · <a href="#faq">FAQ</a></span></div></footer>
+
+<script>
+{
+const PLANS=[
+ {n:'Business',m:19,who:'For an owner who wants their own monthly checklist and vault.',f:['Up to 3 businesses','Personal to-do list and reminders','Statement inbox with AI filing','Invite your CPA free'],cta:'Start free trial'},
+ {n:'Solo firm',m:49,who:'For a solo CPA or bookkeeper getting organized.',f:['Up to 25 business clients','Unlimited staff','Recurring checklists and reminders','Client vault and month close','Your firm branding'],cta:'Start free trial'},
+ {n:'Growing firm',m:129,best:true,who:'For firms that want the AI doing the chasing.',f:['Up to 100 business clients','Everything in Solo','AI filing and problem flags','Statement inbox per client','Approved senders and hold queue','Toast and payroll connections'],cta:'Start free trial'},
+ {n:'Firm',m:249,who:'For larger client lists and teams.',f:['Up to 250 clients, then $1 per client','Everything in Growing','Priority support and onboarding','Custom portal domain','Full activity log export'],cta:'Book a demo'}];
+let bill='m';
+const draw=()=>{document.getElementById('plans').innerHTML=PLANS.map(p=>{const v=bill==='m'?p.m:Math.round(p.m*10/12);return `<div class="plan ${p.best?'best':''}"><h3>${p.n}</h3><p class="who">${p.who}</p><div class="price"><span class="num">$${v}</span><small>per month${bill==='y'?', billed yearly':''}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.best?'pri':''}" href="#start">${p.cta}</a></div>`}).join('')};
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{bill=b.dataset.b;document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));draw()}));
+draw();
+document.getElementById('wl').addEventListener('submit',e=>{e.preventDefault();const f=e.target,t=document.getElementById('thanks');
+  const em=f.email.value.trim();if(!f.name.value.trim()||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){t.textContent='Please add your name and a valid email.';return}
+  t.textContent='Thanks, '+f.name.value.trim().split(' ')[0]+'. We\'ll be in touch within one business day.';f.reset()});
+}
+</script>
+</body></html>

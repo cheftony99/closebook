@@ -1,0 +1,7 @@
+{
+  // CloseBook demo portal — app.closebookhq.com
+  "name": "withered-frog-e8f5",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "app.closebookhq.com/*", "zone_name": "closebookhq.com" }]
+}
