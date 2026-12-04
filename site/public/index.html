@@ -93,7 +93,7 @@ details p{color:var(--mut);margin-top:10px;max-width:60em}
 form.wl{display:grid;gap:10px}form.wl input{min-height:52px;border-radius:12px;border:1px solid #111;padding:0 16px;font:16px Inter;background:#fff;color:#111}
 form.wl .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 form.wl .btn{background:#111;color:#fff;border-color:#111;min-height:52px}
-.thanks{font-weight:600}
+.ghl{background:#fff;border-radius:16px;padding:8px;min-height:860px}.ghl iframe{min-height:860px;display:block}
 footer{padding:36px 0 48px;color:var(--mut);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.stage{padding-bottom:clamp(20px,3vw,36px)}.links{display:none}nav .wrap{flex-wrap:nowrap}nav .btn{margin-left:auto;white-space:nowrap}.hero,.split,.final{grid-template-columns:1fr}.ai{position:relative;right:auto;bottom:auto;margin:14px 0 0 auto}}
@@ -233,14 +233,25 @@ footer{padding:36px 0 48px;color:var(--mut);font-size:14px}footer .wrap{display:
   <div class="final">
     <div><h2>Close next month without sending a single "just following up."</h2>
     <p>We're onboarding a small group of founding firms now. Leave your details and we'll set up a live walkthrough with your own checklist.</p><p style="margin-top:16px"><a class="btn" href="https://app.closebookhq.com/#try" target="_blank" rel="noopener" style="background:#fff;color:#111;border-color:#111">Or try the live demo now</a></p></div>
-    <form class="wl" id="wl" novalidate>
-      <!-- Connect this form to your CRM (for example a GoHighLevel form or webhook) before going live. -->
-      <div class="row"><input name="name" placeholder="Your name" aria-label="Your name" required><input name="firm" placeholder="Firm or business name" aria-label="Firm or business name"></div>
-      <input name="email" type="email" placeholder="Work email" aria-label="Work email" required>
-      <div class="row"><input name="clients" inputmode="numeric" placeholder="How many business clients?" aria-label="How many business clients"><input name="phone" type="tel" placeholder="Phone (optional)" aria-label="Phone"></div>
-      <button class="btn">Get early access</button>
-      <div class="thanks" id="thanks" role="status"></div>
-    </form>
+    <div class="ghl"><iframe
+    src="https://link.getcovers.io/widget/form/vDxEJDaSyuRNWPK5270W"
+    style="width:100%;height:100%;border:none;border-radius:8px"
+    id="inline-vDxEJDaSyuRNWPK5270W"
+    data-layout="{'id':'INLINE'}"
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name="CloseBook early access"
+    data-height="undefined"
+    data-layout-iframe-id="inline-vDxEJDaSyuRNWPK5270W"
+    data-form-id="vDxEJDaSyuRNWPK5270W"
+    data-cookie-consent="true"
+    data-cookie-consent-provider="auto"
+    title="CloseBook early access"></iframe></div>
+    <script src="https://link.getcovers.io/js/form_embed.js"></script>
   </div>
 </div></section>
 
@@ -257,9 +268,7 @@ let bill='m';
 const draw=()=>{document.getElementById('plans').innerHTML=PLANS.map(p=>{const v=bill==='m'?p.m:Math.round(p.m*10/12);return `<div class="plan ${p.best?'best':''}"><h3>${p.n}</h3><p class="who">${p.who}</p><div class="price"><span class="num">$${v}</span><small>per month${bill==='y'?', billed yearly':''}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.best?'pri':''}" href="#start">${p.cta}</a></div>`}).join('')};
 document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{bill=b.dataset.b;document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));draw()}));
 draw();
-document.getElementById('wl').addEventListener('submit',e=>{e.preventDefault();const f=e.target,t=document.getElementById('thanks');
-  const em=f.email.value.trim();if(!f.name.value.trim()||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){t.textContent='Please add your name and a valid email.';return}
-  t.textContent='Thanks, '+f.name.value.trim().split(' ')[0]+'. We\'ll be in touch within one business day.';f.reset()});
+
 }
 </script>
 </body></html>
