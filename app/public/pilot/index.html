@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CloseBook Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0f0f);--ink:light-dark(#111312,#f1f2f1);--mut:light-dark(#5d6461,#9aa19e);--line:light-dark(#e4e7e5,#262928);--soft:light-dark(#f5f7f6,#171918);--mint:#b8f5d0;--mintd:light-dark(#0f6b3d,#b8f5d0);--red:light-dark(#c8322f,#ff7a72);--blue:light-dark(#1f5fbf,#8ab4ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,38px)}h2{font-size:21px;margin:28px 0 10px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:42px;padding:0 14px;font-weight:500}
+button:hover{border-color:var(--ink)}button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,label.up:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+input,select{min-height:42px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{display:flex;gap:10px;align-items:center;font:700 19px "Space Grotesk",sans-serif}.logo i{width:28px;height:28px;border-radius:8px;background:var(--mint);display:grid;place-items:center;color:#111;font-style:normal}
+.logo small{font:500 13px Inter;color:var(--mut)}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}.seg button{border:0;min-height:34px;border-radius:9px;font-size:14px}.seg button.on{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1200px;margin:0 auto;padding:18px max(4vw,16px) 60px}
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}
+.rail{display:flex;flex-direction:column;gap:8px}
+.cl{text-align:left;padding:12px 14px;height:auto;width:100%}.cl.on{border-color:var(--ink);background:var(--soft)}.cl b{display:block}.cl small{color:var(--mut);font-size:13px}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 4px}.bar span{display:block;height:100%;background:var(--mintd)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 10px}.tabs button{border-radius:999px;min-height:38px}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{background:var(--mint);color:#111;border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.hero .big{font:700 clamp(44px,7vw,76px)/.9 "Space Grotesk",sans-serif}.hero p{margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.st{border:1px solid var(--line);border-radius:14px;padding:10px 14px}.st .num{font-size:28px}.st small{color:var(--mut);font-size:13px}
+.list{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row>:first-child{flex:0 0 130px}.row>:nth-child(2){flex:1 1 280px}.row.drag{background:var(--soft);outline:2px dashed var(--mintd);outline-offset:-6px}
+.meta{color:var(--mut);font-size:13px}.note{font-size:14px;color:var(--red);margin-top:3px}
+.ra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto}.ra input{width:190px;flex:1 1 150px}.ra:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+.chip:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.c-requested{color:var(--mut)}.c-uploaded{color:var(--blue)}.c-accepted{color:var(--mintd);background:color-mix(in srgb,var(--mint) 22%,transparent)}.c-returned{color:var(--red)}.c-na{color:var(--mut);border-style:dashed}
+label.up{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer;position:relative}
+label.up input{position:absolute;opacity:0;width:1px;height:1px}
+.lnk{border:0;background:none;padding:0;min-height:0;text-decoration:underline;color:inherit;font-size:inherit;font-weight:inherit}
+.panel{border:1px solid var(--line);border-radius:16px;padding:16px}
+.closebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.form{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr)) auto;gap:8px}
+.vault{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.mo{text-align:left;height:auto;padding:14px;border-radius:14px}.mo .num{font-size:20px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.fc{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:4px;position:relative}.fc.new:after{content:"New";position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.fc .ext{font:700 16px "Space Grotesk";background:var(--mint);color:#111;border-radius:8px;height:64px;display:grid;place-items:center}
+.fc .fn{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fa{display:flex;gap:6px}.fa select{flex:1;min-height:36px;font-size:14px}.fa button{min-height:36px;font-size:13px;padding:0 10px}
+.fdrop{display:grid;gap:4px;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:22px;margin:4px 0 14px;cursor:pointer;position:relative}.fdrop.drag,.fdrop:hover{border-color:var(--mintd);background:var(--soft)}.fdrop input{position:absolute;opacity:0;width:1px;height:1px}
+table.todo{width:100%;border-collapse:collapse;border:1px solid var(--line);font-size:15px}.todo th{text-align:left;background:var(--soft);padding:0 6px;border-bottom:1px solid var(--line)}
+.todo th button{border:0;background:none;font-weight:600;font-size:14px;padding:0 8px}.todo td{padding:11px 14px;border-top:1px solid var(--line)}.todo td.late .d{color:var(--red);font-weight:600}.todo .ra{flex-wrap:nowrap}
+.auth{max-width:420px;margin:6vh auto;border:1px solid var(--line);border-radius:20px;padding:28px}.auth h1{margin:6px 0 4px}.auth form{display:grid;gap:12px;margin-top:16px}.auth label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.err{color:var(--red);font-size:14px}.ok{color:var(--mintd);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;transition:.25s;pointer-events:none;z-index:9}.toast.show{opacity:1;transform:translateX(-50%)}
+.empty{padding:26px;text-align:center;color:var(--mut)}.busy{opacity:.6;pointer-events:none}
+.log{list-style:none;padding:0;margin:0;font-size:14px}.log li{padding:7px 0;border-top:1px solid var(--line)}.log time{color:var(--mut);margin-right:8px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.rail{flex-direction:row;overflow-x:auto}.cl{min-width:210px}.form{grid-template-columns:1fr 1fr}.form input:first-child{grid-column:1/-1}}
+@media(max-width:760px){.todo thead{display:none}.todo,.todo tbody,.todo tr{display:block}.todo tr{padding:8px 0;border-top:1px solid var(--line)}.todo td{display:flow-root;border:0;padding:4px 12px 4px 7.5em}.todo td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-6.5em;color:var(--mut);font-size:13px}.todo .ra{justify-content:flex-start;flex-wrap:wrap}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.row>:first-child{flex-basis:auto}.ra{margin-left:0;width:100%;justify-content:flex-start}}
+</style></head><body>
+<header class="top"><div class="logo"><i>✓</i><span>CloseBook <small id="firmname"></small></span></div><div class="who" id="who"></div></header>
+<main class="wrap" id="app"><div class="empty">Loading…</div></main>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB=supabase.createClient('https://pbburiouiuyvivmjajml.supabase.co','sb_publishable_XdMzSBfYacCnQLGrOtYBeQ_aWWgrWXR');
+const BUCKET='closebook';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const CUR=(()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return ymd(d)})();
+const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const mname=p=>{const[y,m]=p.split('-').map(Number);return new Date(y,m-1,1).toLocaleString('en-US',{month:'long',year:'numeric'})};
+const fmtD=d=>d.toLocaleString('en-US',{month:'short',day:'numeric'});
+const when=t=>t?new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const kb=n=>!n?'':n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
+const ext=n=>esc((String(n).split('.').pop()||'').slice(0,4).toUpperCase());
+const safe=n=>String(n).replace(/[^\w.\-]+/g,'_').slice(-80);
+const weeksOf=p=>{const[y,m]=p.split('-').map(Number);const d=new Date(y,m-1,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);const o=[];while(d.getMonth()===m-1){o.push(new Date(d));d.setDate(d.getDate()+7)}return o};
+const LABEL={requested:'To send',uploaded:'Sent — reviewing',accepted:'Accepted',returned:'Sent back',na:'Not applicable'};
+const CPALABEL={requested:'Requested',uploaded:'To review',accepted:'Accepted',returned:'Sent back',na:'Marked N/A'};
+const TPL={rest:['Restaurant set',[['Operating checking statement','Bank','Monthly',10],['Business credit card statement','Credit card','Monthly',10],['POS sales summary','Sales','Weekly',3],['Payroll register & tax summary','Payroll','Monthly',10],['Sales & use tax filing confirmation','Tax','Monthly',20],['Main food vendor statement','Vendors','Monthly',10]]],
+ re:['Real estate LLC set',[['Operating checking statement','Bank','Monthly',10],['Mortgage statement','Loan','Monthly',10],['Rent roll / tenant ledger','Other','Monthly',10],['Property tax and insurance bills','Other','Monthly',10]]],
+ pro:['Professional practice set',[['Operating checking statement','Bank','Monthly',10],['Practice credit card statement','Credit card','Monthly',10],['Payroll register','Payroll','Monthly',10],['Merchant processing statement','Sales','Monthly',10]]]};
+
+let S={me:null,auth:{mode:'in'},view:null,cid:null,per:CUR,tab:'close',df:'all',ts:{k:'due',dir:1},tf:'open'};
+let D=null;
+const busy=on=>$('#app').classList.toggle('busy',!!on);
+
+function expand(cid,p){
+  const [y,m]=p.split('-').map(Number);
+  return D.items.filter(x=>x.client_id===cid&&x.active&&(x.freq!=='Once'||x.once_period===p)).sort((a,b)=>a.sort-b.sort||a.created_at.localeCompare(b.created_at))
+   .flatMap(x=>x.freq==='Weekly'?weeksOf(p).map((w,i)=>{const due=new Date(w);due.setDate(due.getDate()+7);return{...x,key:x.id+'-w'+(i+1),label:x.name+' — week of '+fmtD(w),dueAt:due}})
+   :[{...x,key:x.id,label:x.name,dueAt:new Date(y,m,x.due_day)}]);
+}
+const docOf=(cid,p,key)=>D.docs.find(d=>d.client_id===cid&&d.period===p&&d.item_key===key)||{status:'requested'};
+const perOf=(cid,p)=>D.periods.find(x=>x.client_id===cid&&x.period===p)||{status:'open'};
+const tally=(cid,p)=>{const t={requested:0,uploaded:0,accepted:0,returned:0,na:0};const L=expand(cid,p);for(const x of L)t[docOf(cid,p,x.key).status]++;t.total=L.length;t.done=t.accepted+t.na;t.owe=t.requested+t.returned;return t};
+const cli=()=>D.clients.find(c=>c.id===S.cid)||D.clients[0];
+const isCpaOf=cid=>{const c=D.clients.find(x=>x.id===cid);return !!c&&D.cpaFirms.includes(c.firm_id)};
+const myClients=()=>D.clients.filter(c=>D.clientIds.includes(c.id));
+async function log(cid,msg){const{error}=await SB.from('activity').insert({client_id:cid,actor:S.me,message:msg});if(!error)D.activity.unshift({client_id:cid,actor:S.me,message:msg,created_at:new Date().toISOString()})}
+
+async function load(){
+  const q=t=>SB.from(t).select('*');
+  const [m,cl,fi,it,pe,dc,de,fo,fl,ac]=await Promise.all([q('memberships'),q('clients').order('created_at'),q('firms'),q('items'),q('periods'),q('docs'),q('deliverables').order('created_at'),q('folders'),q('files').order('created_at',{ascending:false}),SB.from('activity').select('*').order('created_at',{ascending:false}).limit(300)]);
+  const err=[m,cl,fi,it,pe,dc,de,fo,fl,ac].find(r=>r.error);if(err)throw err.error;
+  const mine=m.data.filter(x=>x.email.toLowerCase()===S.me);
+  D={memberships:m.data,clients:cl.data,firms:fi.data,items:it.data,periods:pe.data,docs:dc.data,deliv:de.data,folders:fo.data,files:fl.data,activity:ac.data,
+     cpaFirms:mine.filter(x=>x.role==='cpa').map(x=>x.firm_id),clientIds:mine.filter(x=>x.role==='client').map(x=>x.client_id)};
+  if(!S.view)S.view=D.cpaFirms.length?'cpa':'client';
+  if(S.view==='cpa'&&!D.cpaFirms.length)S.view='client';
+  if(S.view==='client'&&!D.clientIds.length&&D.cpaFirms.length)S.view='cpa';
+  if(!S.cid||!D.clients.some(c=>c.id===S.cid))S.cid=(S.view==='client'?myClients()[0]:D.clients[0])?.id||null;
+}
+async function refresh(){try{busy(1);await load();render()}catch(e){toast('Could not load: '+(e.message||e))}finally{busy(0)}}
+
+function render(){
+  const firm=D&&D.firms[0];$('#firmname').textContent=firm?'· '+firm.name:'';
+  const both=D&&D.cpaFirms.length&&D.clientIds.length;
+  $('#who').innerHTML=S.me?`${both?`<div class="seg"><button class="${S.view==='cpa'?'on':''}" data-act="view" data-v="cpa">CPA view</button><button class="${S.view==='client'?'on':''}" data-act="view" data-v="client">Client view</button></div>`:''}<span class="meta">${esc(S.me)}</span><button data-act="signout">Sign out</button>`:'';
+  if(!S.me){$('#app').innerHTML=authView();return}
+  if(!D.clients.length){$('#app').innerHTML=`<div class="auth"><h1>No access yet</h1><p>You're signed in as <b>${esc(S.me)}</b>, but no business has been shared with this email yet. Ask your CPA to add you.</p></div>`;return}
+  $('#app').innerHTML=S.view==='cpa'?cpaView():clientView();
+}
+
+function authView(){
+  const a=S.auth;
+  return `<div class="auth"><div class="meta" style="font-weight:600">Secure portal</div><h1>${a.mode==='up'?'Create your password':'Sign in'}</h1>
+  <p class="meta">${a.mode==='up'?'First time here? Use the email your CPA has on file and choose a password.':'Use the email your CPA has on file.'}</p>
+  <form id="authf"><label>Email<input name="e" type="email" autocomplete="username" required value="${esc(a.email||'')}"></label>
+  <label>Password<input name="p" type="password" autocomplete="${a.mode==='up'?'new-password':'current-password'}" minlength="8" required></label>
+  ${a.err?`<div class="err" role="alert">${esc(a.err)}</div>`:''}${a.ok?`<div class="ok">${esc(a.ok)}</div>`:''}
+  <button class="pri">${a.mode==='up'?'Create password and sign in':'Sign in'}</button></form>
+  <p class="meta" style="margin-top:14px">${a.mode==='up'?'Already set one up? <button class="lnk" data-act="amode" data-v="in">Sign in</button>':'First time? <button class="lnk" data-act="amode" data-v="up">Create your password</button>'}</p></div>`;
+}
+
+function rows(cid,p,cpa){
+  const closed=perOf(cid,p).status==='closed';
+  return expand(cid,p).map(x=>{const d=docOf(cid,p,x.key),k=esc(x.key);
+    const file=d.file_path?`<div class="meta">▤ <button class="lnk" data-act="open" data-path="${esc(d.file_path)}">${esc(d.file_name)}</button> ${kb(d.file_size)} · ${esc(when(d.uploaded_at))}</div>`:'';
+    let acts='';
+    if(!closed){
+      if(cpa){acts=d.status==='uploaded'||d.status==='na'?`<input id="n-${k}" placeholder="Note to client (optional)"><button data-act="return" data-k="${k}">Send back</button><button class="pri" data-act="accept" data-k="${k}">Accept</button>`:d.status==='accepted'?`<button data-act="unaccept" data-k="${k}">Undo</button>`:''}
+      else{acts=d.status==='accepted'?'':d.status==='uploaded'||d.status==='na'?`<button data-act="undo" data-k="${k}">${d.status==='na'?'Undo':'Replace'}</button>`:`<button data-act="na" data-k="${k}">Doesn't apply</button><label class="up">${d.status==='returned'?'Resend':'Upload'}<input type="file" data-up="${k}"></label>`}
+    }
+    return `<div class="row" ${!cpa&&!closed&&d.status!=='accepted'?`data-drop="${k}"`:''}><span class="chip c-${d.status}">${(cpa?CPALABEL:LABEL)[d.status]}</span><div><div>${esc(x.label)}</div><div class="meta">${esc(x.cat)} · due ${fmtD(x.dueAt)}</div>${file}${d.cpa_note&&d.status==='returned'?`<div class="note">↩ ${esc(d.cpa_note)}</div>`:''}</div><div class="ra">${acts}</div></div>`}).join('')||'<div class="empty">No checklist items yet.</div>';
+}
+function periodsList(cid){return [...new Set([CUR,...D.periods.filter(x=>x.client_id===cid).map(x=>x.period),...D.docs.filter(x=>x.client_id===cid).map(x=>x.period)])].sort().reverse()}
+function delivs(cid,p,canAdd){
+  const L=D.deliv.filter(x=>x.client_id===cid&&x.period===p);
+  return `<div style="display:flex;gap:8px;flex-wrap:wrap">${L.length?L.map(d=>`<button data-act="open" data-path="${esc(d.file_path)}" style="height:auto;padding:10px 12px;text-align:left"><b>${esc(d.type)}</b><div class="meta">${esc(d.file_name)}</div></button>`).join(''):'<span class="meta">No financials posted for this month yet.</span>'}</div>
+  ${canAdd?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select id="dtype" aria-label="Report type"><option>Profit & Loss</option><option>Balance sheet</option><option>Bank reconciliations</option><option>General ledger</option><option>Sales tax worksheet</option><option>Other</option></select><label class="up">Post report<input type="file" id="dfile"></label></div>`:''}`;
+}
+function vault(cid){
+  const ps=periodsList(cid);
+  return `<div class="vault">${ps.map(p=>{const P=perOf(cid,p),t=tally(cid,p),n=D.docs.filter(d=>d.client_id===cid&&d.period===p&&d.file_path).length,dl=D.deliv.filter(d=>d.client_id===cid&&d.period===p);
+    return `<button class="mo" data-act="vm" data-p="${p}"><div class="num">${mname(p)}</div><div class="meta">${P.status==='closed'?'Closed '+esc(when(P.closed_at)):'Open · '+t.done+' of '+t.total+' complete'}</div><div class="meta" style="margin-top:6px">${n} statement${n===1?'':'s'}${dl.length?' · '+dl.map(x=>esc(x.type)).join(', '):''}</div></button>`}).join('')}</div>`;
+}
+function docsView(cid){
+  const folders=D.folders.filter(f=>f.client_id===cid).map(f=>f.name),files=D.files.filter(f=>f.client_id===cid),F=folders.includes(S.df)?S.df:'all',role=S.view;
+  const L=files.filter(f=>F==='all'||f.folder===F);
+  return `<p class="meta">Receipts, IRS letters, leases, insurance and anything that isn't a monthly statement. Both sides see everything here.</p>
+  <div class="tabs">${[['all','All files',files.length],...folders.map(n=>[n,n,files.filter(f=>f.folder===n).length])].map(([v,l,n])=>`<button class="${F===v?'on':''}" data-act="df" data-v="${esc(v)}">${esc(l)} <b>${n}</b></button>`).join('')}
+  <form id="fold" style="display:flex;gap:6px"><input name="n" placeholder="New folder" maxlength="40" required aria-label="New folder name"><button>Add</button></form></div>
+  <label class="fdrop" data-fdrop="1"><input type="file" id="docin" multiple accept="image/*,application/pdf,.csv,.xls,.xlsx,.doc,.docx,.txt"><b>Drop photos or PDFs here</b><span class="meta">or tap to choose. ${F==='all'?'Each file is sorted into a folder by its name; move it after if needed.':'New files go into '+esc(F)+'.'}</span></label>
+  ${L.length?`<div class="fgrid">${L.map(f=>`<div class="fc ${f.uploaded_role!==role&&!f.seen_by_other?'new':''}"><button class="ext" data-act="fopen" data-id="${esc(f.id)}" aria-label="Open ${esc(f.name)}">${ext(f.name)}</button><div class="fn" title="${esc(f.name)}">${esc(f.name)}</div><div class="meta">${kb(f.file_size)} · ${f.uploaded_role==='cpa'?'CPA':'Client'} · ${esc(when(f.created_at))}</div><div class="fa"><select data-mv="${esc(f.id)}" aria-label="Move ${esc(f.name)}">${folders.map(n=>`<option ${n===f.folder?'selected':''}>${esc(n)}</option>`).join('')}</select><button data-act="fdel" data-id="${esc(f.id)}">Delete</button></div></div>`).join('')}</div>`:`<div class="empty panel">No files ${F==='all'?'yet':'in '+esc(F)+' yet'}.</div>`}`;
+}
+
+function cpaView(){
+  const c=cli(),p=S.per,P=perOf(c.id,p),t=tally(c.id,p),closed=P.status==='closed';
+  const tab=['close','vault','docs','setup','people'].includes(S.tab)?S.tab:'close';
+  const T=(v,l)=>`<button class="${tab===v?'on':''}" data-act="tab" data-v="${v}">${l}</button>`;
+  return `<div class="grid"><nav class="rail" aria-label="Clients">${D.clients.filter(k=>isCpaOf(k.id)).map(k=>{const q=tally(k.id,CUR);return `<button class="cl ${k.id===c.id?'on':''}" data-act="client" data-id="${esc(k.id)}"><b>${esc(k.name)}</b><small>${esc(k.entity||'')}</small><div class="bar"><span style="width:${q.total?q.done/q.total*100:0}%"></span></div><small>${q.done} of ${q.total} done${q.uploaded?' · <b style="display:inline;color:var(--blue)">'+q.uploaded+' to review</b>':''}</small></button>`}).join('')}
+  <form id="addc" class="panel" style="display:grid;gap:6px;padding:12px"><b style="font-size:14px">Add a business</b><input name="n" placeholder="Business name" required><input name="e" placeholder="Type, e.g. Restaurant"><button>Add</button></form></nav>
+  <section><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end"><div><h1>${esc(c.name)}</h1><div class="meta">${esc(c.entity||'')}</div></div>
+  <select id="per" aria-label="Month">${periodsList(c.id).map(x=>`<option value="${x}" ${x===p?'selected':''}>${mname(x)}${perOf(c.id,x).status==='closed'?' (closed)':''}</option>`).join('')}</select></div>
+  <div class="tabs">${T('close','Monthly close')}${T('vault','Vault')}${T('docs','Documents')}${T('setup','To-do list builder')}${T('people','Access')}</div>
+  ${tab==='vault'?vault(c.id):tab==='docs'?docsView(c.id):tab==='setup'?setup(c):tab==='people'?people(c):`
+  <div class="stats"><div class="st"><div class="num">${t.owe}</div><small>Owed by client</small></div><div class="st"><div class="num" style="color:var(--blue)">${t.uploaded+t.na}</div><small>Waiting on you</small></div><div class="st"><div class="num" style="color:var(--mintd)">${t.accepted}</div><small>Accepted</small></div><div class="st"><div class="num">${t.total}</div><small>Items this month</small></div></div>
+  <div class="list">${rows(c.id,p,true)}</div>
+  <div class="closebar">${closed?`<div><b>${mname(p)} is closed</b> <span class="meta">${esc(when(P.closed_at))}</span></div><button data-act="reopen">Reopen month</button>`:`<b>${t.total&&t.done===t.total?'Everything is in. Ready to close.':(t.total-t.done)+' item'+(t.total-t.done===1?'':'s')+' left before close'}</b><button class="pri" data-act="close" ${t.total&&t.done===t.total?'':'disabled'}>Close ${mname(p)}</button>`}</div>
+  <h2>Financials for ${mname(p)}</h2>${delivs(c.id,p,true)}
+  <h2>Activity</h2><ul class="log">${D.activity.filter(a=>a.client_id===c.id).slice(0,10).map(a=>`<li><time>${esc(when(a.created_at))}</time>${esc(a.message)}</li>`).join('')||'<li class="meta">Nothing yet.</li>'}</ul>`}
+  </section></div>`;
+}
+function setup(c){
+  const L=D.items.filter(x=>x.client_id===c.id&&x.active).sort((a,b)=>a.sort-b.sort);
+  return `<p class="meta">This is ${esc(c.contact_name||'the client')}'s to-do list. Monthly items appear every month, weekly items every week, one-time items only in the month you add them.</p>
+  <div class="panel"><b>Quick start</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${Object.keys(TPL).map(k=>`<button data-act="tpl" data-k="${k}">+ ${TPL[k][0]}</button>`).join('')}</div></div>
+  <h2>Current list (${L.length})</h2><div class="list">${L.map(x=>`<div class="row"><span class="chip c-na">${x.freq==='Once'?'One time':x.freq}</span><div><div>${esc(x.name)}</div><div class="meta">${esc(x.cat)} · ${x.freq==='Weekly'?'due each Monday':x.freq==='Once'?mname(x.once_period)+' only, due day '+x.due_day:'due day '+x.due_day+' of next month'}</div></div><div class="ra"><button data-act="rm" data-id="${esc(x.id)}">Remove</button></div></div>`).join('')||'<div class="empty">Nothing on this list yet.</div>'}</div>
+  <h2>Add an item</h2><form id="addf" class="form panel"><input name="n" required placeholder="2026 1099 forms" aria-label="What the client should send"><select name="c" aria-label="Category"><option>Bank</option><option>Credit card</option><option>Loan</option><option>Payroll</option><option>Sales</option><option>Tax</option><option>Vendors</option><option>Other</option></select><select name="f" aria-label="How often"><option value="Monthly">Every month</option><option value="Weekly">Every week</option><option value="Once">One time (${mname(S.per)})</option></select><input name="d" type="number" min="1" max="28" value="10" aria-label="Due day of next month"><span></span><button class="pri">Add</button></form>
+  <p class="meta">The number is the due day of the following month: 10 means November's statement is due December 10.</p>`;
+}
+function people(c){
+  const cm=D.memberships.filter(m=>m.role==='client'&&m.client_id===c.id),fm=D.memberships.filter(m=>m.role==='cpa'&&m.firm_id===c.firm_id);
+  return `<h2 style="margin-top:6px">Client access to ${esc(c.name)}</h2><div class="list">${cm.map(m=>`<div class="row"><span class="chip c-accepted">Client</span><div>${esc(m.email)}</div><div class="ra"><button data-act="unshare" data-id="${esc(m.id)}">Remove</button></div></div>`).join('')||'<div class="empty">No client logins yet.</div>'}</div>
+  <form id="share" class="panel" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input name="e" type="email" required placeholder="owner@business.com" style="flex:1 1 240px" aria-label="Client email"><button class="pri">Give client access</button></form>
+  <h2>Your firm's team</h2><div class="list">${fm.map(m=>`<div class="row"><span class="chip c-uploaded">CPA</span><div>${esc(m.email)}</div><div class="ra">${m.email.toLowerCase()===S.me?'<span class="meta">You</span>':`<button data-act="unshare" data-id="${esc(m.id)}">Remove</button>`}</div></div>`).join('')}</div>
+  <form id="team" class="panel" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input name="e" type="email" required placeholder="cpa@firm.com" style="flex:1 1 240px" aria-label="Team member email"><button>Add to firm</button></form>
+  <p class="meta">After you add someone, they open this page, choose "Create your password" and use that exact email.</p>`;
+}
+
+function clientView(){
+  const mine=myClients();if(!S.cid||!mine.some(c=>c.id===S.cid))S.cid=mine[0].id;
+  const tab=['todo','close','docs','vault'].includes(S.tab)?S.tab:'todo';
+  const T=(v,l)=>`<button class="${tab===v?'on':''}" data-act="tab" data-v="${v}">${l}</button>`;
+  if(tab==='todo')return todo(mine,T);
+  const c=cli(),p=S.per,P=perOf(c.id,p),t=tally(c.id,p),last=periodsList(c.id).find(x=>perOf(c.id,x).status==='closed');
+  return `<div class="hero"><div><h1>${esc(c.name)}</h1><p>${P.status==='closed'?mname(p)+' is closed and filed.':t.owe?'Your CPA still needs '+t.owe+' item'+(t.owe===1?'':'s')+' for '+mname(p)+'.':'All caught up for '+mname(p)+'.'}</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${mine.length>1?`<select id="bizsel" aria-label="Business" style="background:#fff;color:#111">${mine.map(k=>`<option value="${esc(k.id)}" ${k.id===c.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select>`:''}<select id="per" aria-label="Month" style="background:#fff;color:#111">${periodsList(c.id).map(x=>`<option value="${x}" ${x===p?'selected':''}>${mname(x)}</option>`).join('')}</select></div></div>
+   <div style="text-align:right"><div class="big">${t.total-t.owe}/${t.total}</div><div>sent</div></div></div>
+  <div class="tabs">${T('todo','My to-dos')}${T('close','Checklist')}${T('docs','Documents')}${T('vault','Vault')}</div>
+  ${tab==='docs'?docsView(c.id):tab==='vault'?vault(c.id):`<p class="meta">Drag a file onto a line, or tap Upload.</p><div class="list">${rows(c.id,p,false)}</div>
+  <h2>From your CPA</h2>${delivs(c.id,P.status==='closed'||!last?p:last,false)}`}`;
+}
+function todo(mine,T){
+  const SO={returned:0,requested:1,uploaded:2,na:2,accepted:3};
+  let R=mine.flatMap(k=>expand(k.id,CUR).map(x=>({k,x,d:docOf(k.id,CUR,x.key)})));
+  const owe=R.filter(r=>r.d.status==='requested'||r.d.status==='returned').length,wait=R.filter(r=>r.d.status==='uploaded'||r.d.status==='na').length,done=R.filter(r=>r.d.status==='accepted').length;
+  const F=S.tf;R=R.filter(r=>{const s=r.d.status;return F==='open'?s!=='accepted':F==='send'?(s==='requested'||s==='returned'):F==='wait'?(s==='uploaded'||s==='na'):s==='accepted'});
+  const so=S.ts,key={due:r=>+r.x.dueAt,biz:r=>r.k.name,item:r=>r.x.label,status:r=>SO[r.d.status]*1e13+(+r.x.dueAt)};
+  R.sort((a,b)=>{const A=key[so.k](a),B=key[so.k](b);return (A<B?-1:A>B?1:0)*so.dir||(a.x.dueAt-b.x.dueAt)});
+  const th=(k,l)=>`<th><button data-act="tsort" data-k="${k}">${l} ${so.k===k?(so.dir>0?'↑':'↓'):'↕'}</button></th>`;
+  const pill=(v,l,n)=>`<button class="${F===v?'on':''}" data-act="tf" data-v="${v}">${l} <b>${n}</b></button>`;
+  return `<div class="hero"><div><h1>${owe?`You have ${owe} thing${owe===1?'':'s'} to send`:'You\'re all caught up'}</h1><p>${mname(CUR)} · ${mine.length} business${mine.length===1?'':'es'}. Items come off this list when your CPA accepts them.</p></div><div style="text-align:right"><div class="big">${owe}</div><div>left to send</div></div></div>
+  <div class="tabs">${T('todo','My to-dos')}${T('close','Checklist')}${T('docs','Documents')}${T('vault','Vault')}</div>
+  <div class="tabs" style="margin-top:0">${pill('open','Everything open',owe+wait)}${pill('send','I need to send',owe)}${pill('wait','Waiting on CPA',wait)}${pill('done','Accepted',done)}</div>
+  ${R.length?`<table class="todo"><thead><tr>${th('status','Status')}${th('item','What to send')}${th('biz','Business')}${th('due','Due')}<th></th></tr></thead><tbody>${R.map(({k,x,d})=>{const n=Math.round((x.dueAt-TODAY)/864e5),late=n<0&&(d.status==='requested'||d.status==='returned'),kk=esc(k.id)+'|'+esc(x.key);
+   const act=d.status==='requested'||d.status==='returned'?`<button data-act="na" data-c="${esc(k.id)}" data-k="${esc(x.key)}">N/A</button><label class="up">${d.status==='returned'?'Resend':'Upload'}<input type="file" data-up2="${kk}"></label>`:d.status==='accepted'?'<span class="meta">Done ✓</span>':`<button data-act="undo" data-c="${esc(k.id)}" data-k="${esc(x.key)}">${d.status==='na'?'Undo':'Replace'}</button>`;
+   return `<tr><td data-l="Status"><span class="chip c-${d.status}">${LABEL[d.status]}</span></td><td data-l="What to send"><b>${esc(x.label)}</b>${d.status==='returned'&&d.cpa_note?`<div class="note">CPA: ${esc(d.cpa_note)}</div>`:''}</td><td data-l="Business">${esc(k.name)}</td><td data-l="Due" class="${late?'late':''}"><span class="d">${fmtD(x.dueAt)}</span><div class="meta">${late?Math.abs(n)+' day'+(Math.abs(n)===1?'':'s')+' late':d.status==='requested'?'in '+n+' day'+(n===1?'':'s'):''}</div></td><td data-l=""><div class="ra">${act}</div></td></tr>`}).join('')}</tbody></table>`:`<div class="empty panel">${F==='send'?'Nothing left to send.':'Nothing here.'}</div>`}`;
+}
+
+async function ensurePeriod(cid,p){if(!D.periods.some(x=>x.client_id===cid&&x.period===p)){await SB.from('periods').upsert({client_id:cid,period:p,status:'open'},{onConflict:'client_id,period',ignoreDuplicates:true})}}
+async function upload(cid,p,key,f){
+  if(f.size>25e6)return toast('Files must be under 25 MB');
+  busy(1);try{
+    const path=`${cid}/${p}/${key}/${Date.now()}-${safe(f.name)}`;
+    const up=await SB.storage.from(BUCKET).upload(path,f,{contentType:f.type||undefined});if(up.error)throw up.error;
+    await ensurePeriod(cid,p);
+    const r=await SB.from('docs').upsert({client_id:cid,period:p,item_key:key,status:'uploaded',file_path:path,file_name:f.name,file_size:f.size,uploaded_by:S.me,uploaded_at:new Date().toISOString(),cpa_note:null},{onConflict:'client_id,period,item_key'});if(r.error)throw r.error;
+    const it=expand(cid,p).find(x=>x.key===key);await log(cid,'Client uploaded '+(it?it.label:f.name));toast('Uploaded '+f.name);await load();render();
+  }catch(e){toast('Upload failed: '+(e.message||e))}finally{busy(0)}
+}
+async function setDoc(cid,p,key,patch,msg){busy(1);try{await ensurePeriod(cid,p);const ex=D.docs.find(d=>d.client_id===cid&&d.period===p&&d.item_key===key);
+  const r=ex?await SB.from('docs').update(patch).eq('id',ex.id):await SB.from('docs').insert({client_id:cid,period:p,item_key:key,...patch});if(r.error)throw r.error;
+  if(msg)await log(cid,msg);await load();render()}catch(e){toast(e.message||String(e))}finally{busy(0)}}
+async function openPath(path){const w=window.open('about:blank','_blank');const{data,error}=await SB.storage.from(BUCKET).createSignedUrl(path,300);if(error){w&&w.close();return toast('Could not open file')}if(w)w.location=data.signedUrl;else location.href=data.signedUrl}
+const guessFolder=(folders,n)=>{n=n.toLowerCase();const pick=f=>folders.includes(f)?f:(folders.includes('Other')?'Other':folders[0]);return pick(/irs|notice|letter|comptroller|1099|w-?2|w-?9|tax/.test(n)?'Tax notices & letters':/lease|contract|agreement|amend/.test(n)?'Contracts & leases':/insur|policy|coi|certificate/.test(n)?'Insurance':/receipt|invoice|img_|photo|\.(jpe?g|png|heic|webp)$/.test(n)?'Receipts':'Other')};
+async function addFiles(list){const c=cli(),folders=D.folders.filter(f=>f.client_id===c.id).map(f=>f.name),F=folders.includes(S.df)?S.df:null;busy(1);let n=0;
+  try{for(const f of list){if(f.size>25e6){toast(f.name+' is over 25 MB');continue}const folder=F||guessFolder(folders,f.name),path=`${c.id}/files/${Date.now()}-${safe(f.name)}`;
+    const up=await SB.storage.from(BUCKET).upload(path,f,{contentType:f.type||undefined});if(up.error)throw up.error;
+    const r=await SB.from('files').insert({client_id:c.id,folder,name:f.name,file_path:path,file_size:f.size,mime:f.type,uploaded_by:S.me,uploaded_role:S.view});if(r.error)throw r.error;n++;await log(c.id,(S.view==='cpa'?'CPA':'Client')+' added '+f.name+' to '+folder)}
+  toast(n+' file'+(n===1?'':'s')+' added')}catch(e){toast('Upload failed: '+(e.message||e))}await load();render();busy(0)}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  const c=D&&cli(),p=S.per;
+  const run=async(fn,msg)=>{busy(1);try{const r=await fn();if(r&&r.error)throw r.error;if(msg)toast(msg);await load();render()}catch(err){toast(err.message||String(err))}finally{busy(0)}};
+  if(a==='amode'){S.auth={mode:b.dataset.v};return render()}
+  if(a==='signout'){await SB.auth.signOut();return}
+  if(a==='view'){S.view=b.dataset.v;S.tab=S.view==='client'?'todo':'close';S.cid=null;await refresh();return}
+  if(a==='tab'){S.tab=b.dataset.v;return render()}
+  if(a==='client'){S.cid=b.dataset.id;S.per=CUR;S.df='all';return render()}
+  if(a==='vm'){S.per=b.dataset.p;S.tab=S.view==='cpa'?'close':'close';return render()}
+  if(a==='df'){S.df=b.dataset.v;return render()}
+  if(a==='tsort'){const k=b.dataset.k;S.ts={k,dir:S.ts.k===k?-S.ts.dir:1};return render()}
+  if(a==='tf'){S.tf=b.dataset.v;return render()}
+  if(a==='open')return openPath(b.dataset.path);
+  if(a==='fopen'){const f=D.files.find(x=>x.id===b.dataset.id);if(!f)return;openPath(f.file_path);if(f.uploaded_role!==S.view&&!f.seen_by_other){await SB.from('files').update({seen_by_other:true}).eq('id',f.id);f.seen_by_other=true;render()}return}
+  const key=b.dataset.k,cid=b.dataset.c||c?.id,per=b.dataset.c?CUR:p,label=()=>(expand(cid,per).find(x=>x.key===key)||{}).label||'item';
+  if(a==='accept')return setDoc(cid,per,key,{status:'accepted',cpa_note:null},'CPA accepted '+label());
+  if(a==='return'){const n=(document.getElementById('n-'+key)||{}).value||'Please re-send this document.';return setDoc(cid,per,key,{status:'returned',cpa_note:n},'CPA sent back '+label())}
+  if(a==='unaccept')return setDoc(cid,per,key,{status:'uploaded'},'CPA reopened '+label());
+  if(a==='na')return setDoc(cid,per,key,{status:'na',file_path:null,file_name:null,file_size:null,uploaded_by:S.me,uploaded_at:new Date().toISOString()},'Client marked N/A: '+label());
+  if(a==='undo'){const d=D.docs.find(x=>x.client_id===cid&&x.period===per&&x.item_key===key);if(d)return run(()=>SB.from('docs').delete().eq('id',d.id),'Removed — upload a new file');return}
+  if(a==='close')return run(async()=>{await ensurePeriod(c.id,p);const r=await SB.from('periods').update({status:'closed',closed_at:new Date().toISOString()}).eq('client_id',c.id).eq('period',p);if(!r.error)await log(c.id,mname(p)+' closed');return r},mname(p)+' closed');
+  if(a==='reopen')return run(async()=>{const r=await SB.from('periods').update({status:'open',closed_at:null}).eq('client_id',c.id).eq('period',p);if(!r.error)await log(c.id,mname(p)+' reopened');return r},'Reopened');
+  if(a==='rm')return run(()=>SB.from('items').update({active:false}).eq('id',b.dataset.id),'Removed from the list');
+  if(a==='tpl')return run(async()=>{const have=new Set(D.items.filter(x=>x.client_id===c.id&&x.active).map(x=>x.name.toLowerCase()));const add=TPL[b.dataset.k][1].filter(i=>!have.has(i[0].toLowerCase())).map((i,n)=>({client_id:c.id,name:i[0],cat:i[1],freq:i[2],due_day:i[3],sort:100+n}));return add.length?SB.from('items').insert(add):null},'Added');
+  if(a==='unshare')return run(()=>SB.from('memberships').delete().eq('id',b.dataset.id),'Access removed');
+  if(a==='fdel'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again';return}const f=D.files.find(x=>x.id===b.dataset.id);if(!f)return;return run(async()=>{await SB.storage.from(BUCKET).remove([f.file_path]);return SB.from('files').delete().eq('id',f.id)},'Deleted')}
+});
+document.addEventListener('change',async e=>{const el=e.target;const c=D&&cli();
+  if(el.id==='per'){S.per=el.value;return render()}
+  if(el.id==='bizsel'){S.cid=el.value;S.per=CUR;return render()}
+  if(el.dataset.up&&el.files[0])return upload(c.id,S.per,el.dataset.up,el.files[0]);
+  if(el.dataset.up2&&el.files[0]){const[cid,key]=el.dataset.up2.split('|');return upload(cid,CUR,key,el.files[0])}
+  if(el.id==='docin'&&el.files.length)return addFiles([...el.files]);
+  if(el.dataset.mv){busy(1);const r=await SB.from('files').update({folder:el.value}).eq('id',el.dataset.mv);busy(0);if(r.error)return toast(r.error.message);toast('Moved to '+el.value);await load();render();return}
+  if(el.id==='dfile'&&el.files[0]){const f=el.files[0],type=$('#dtype').value;busy(1);try{const path=`${c.id}/${S.per}/deliverables/${Date.now()}-${safe(f.name)}`;const up=await SB.storage.from(BUCKET).upload(path,f,{contentType:f.type||undefined});if(up.error)throw up.error;const r=await SB.from('deliverables').insert({client_id:c.id,period:S.per,type,file_path:path,file_name:f.name,created_by:S.me});if(r.error)throw r.error;await log(c.id,'CPA posted '+type+' for '+mname(S.per));toast('Posted');await load();render()}catch(err){toast(err.message||String(err))}finally{busy(0)}}
+});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),id=e.target.id,c=D&&cli();
+  if(id==='authf'){const email=String(f.get('e')).trim().toLowerCase(),password=String(f.get('p'));S.auth.email=email;busy(1);
+    const r=S.auth.mode==='up'?await SB.auth.signUp({email,password}):await SB.auth.signInWithPassword({email,password});busy(0);
+    if(r.error){S.auth.err=/Invalid login/i.test(r.error.message)?'That email and password don\'t match. First time? Choose "Create your password".':r.error.message;S.auth.ok='';return render()}
+    if(!r.data.session){S.auth.err='';S.auth.ok='Check your email to confirm, then sign in.';return render()}return}
+  const go=async(fn,msg)=>{busy(1);try{const r=await fn();if(r&&r.error)throw r.error;toast(msg);await load();render()}catch(err){toast(err.message||String(err))}finally{busy(0)}};
+  if(id==='addf'){const freq=f.get('f');return go(()=>SB.from('items').insert({client_id:c.id,name:String(f.get('n')).trim(),cat:f.get('c'),freq,due_day:Math.min(28,Math.max(1,+f.get('d')||10)),once_period:freq==='Once'?S.per:null,sort:999}),freq==='Once'?'Added for '+mname(S.per):'Added')}
+  if(id==='fold'){const n=String(f.get('n')).trim();if(!n)return;return go(()=>SB.from('folders').insert({client_id:c.id,name:n}),'Folder added')}
+  if(id==='share')return go(()=>SB.from('memberships').insert({email:String(f.get('e')).trim().toLowerCase(),role:'client',client_id:c.id}),'Client access added');
+  if(id==='team')return go(()=>SB.from('memberships').insert({email:String(f.get('e')).trim().toLowerCase(),role:'cpa',firm_id:c.firm_id}),'Added to your firm');
+  if(id==='addc'){const fid=D.cpaFirms[0];return go(async()=>{const r=await SB.from('clients').insert({firm_id:fid,name:String(f.get('n')).trim(),entity:String(f.get('e')||'').trim()}).select().single();if(r.error)return r;S.cid=r.data.id;return SB.from('folders').insert(['Receipts','Tax notices & letters','Contracts & leases','Insurance','Other'].map(name=>({client_id:r.data.id,name})))},'Business added')}
+});
+document.addEventListener('dragover',e=>{const t=e.target.closest('[data-drop],[data-fdrop]');if(t){e.preventDefault();t.classList.add('drag')}});
+document.addEventListener('dragleave',e=>{const t=e.target.closest('[data-drop],[data-fdrop]');if(t)t.classList.remove('drag')});
+document.addEventListener('drop',e=>{const t=e.target.closest('[data-drop],[data-fdrop]');if(!t)return;e.preventDefault();t.classList.remove('drag');const fl=e.dataTransfer.files;if(!fl.length)return;
+  if(t.dataset.fdrop)return addFiles([...fl]);upload(cli().id,S.per,t.dataset.drop,fl[0])});
+
+SB.auth.onAuthStateChange((ev,session)=>{const em=session?.user?.email?.toLowerCase()||null;if(em===S.me&&ev!=='SIGNED_IN')return;S.me=em;D=null;S.view=null;S.cid=null;
+  if(!em){S.auth={mode:'in'};render();return}setTimeout(refresh,0)});
+}
+</script>
+</body></html>
