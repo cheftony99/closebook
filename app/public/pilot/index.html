@@ -189,13 +189,17 @@ function cpaView(){
   <h2>Activity</h2><ul class="log">${D.activity.filter(a=>a.client_id===c.id).slice(0,10).map(a=>`<li><time>${esc(when(a.created_at))}</time>${esc(a.message)}</li>`).join('')||'<li class="meta">Nothing yet.</li>'}</ul>`}
   </section></div>`;
 }
-function setup(c){
+function setup(c){const others=D.clients.filter(o=>o.id!==c.id&&isCpaOf(o.id)&&D.items.some(x=>x.client_id===o.id&&x.active));
   const L=D.items.filter(x=>x.client_id===c.id&&x.active).sort((a,b)=>a.sort-b.sort);
   return `<p class="meta">This is ${esc(c.contact_name||'the client')}'s to-do list. Monthly items appear every month, weekly items every week, one-time items only in the month you add them.</p>
   <div class="panel"><b>Quick start</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${Object.keys(TPL).map(k=>`<button data-act="tpl" data-k="${k}">+ ${TPL[k][0]}</button>`).join('')}</div></div>
   <h2>Current list (${L.length})</h2><div class="list">${L.map(x=>`<div class="row"><span class="chip c-na">${x.freq==='Once'?'One time':x.freq}</span><div><div>${esc(x.name)}</div><div class="meta">${esc(x.cat)} · ${x.freq==='Weekly'?'due each Monday':x.freq==='Once'?mname(x.once_period)+' only, due day '+x.due_day:'due day '+x.due_day+' of next month'}</div></div><div class="ra"><button data-act="rm" data-id="${esc(x.id)}">Remove</button></div></div>`).join('')||'<div class="empty">Nothing on this list yet.</div>'}</div>
   <h2>Add an item</h2><form id="addf" class="form panel"><input name="n" required placeholder="2026 1099 forms" aria-label="What the client should send"><select name="c" aria-label="Category"><option>Bank</option><option>Credit card</option><option>Loan</option><option>Payroll</option><option>Sales</option><option>Tax</option><option>Vendors</option><option>Other</option></select><select name="f" aria-label="How often"><option value="Monthly">Every month</option><option value="Weekly">Every week</option><option value="Once">One time (${mname(S.per)})</option></select><input name="d" type="number" min="1" max="28" value="10" aria-label="Due day of next month"><span></span><button class="pri">Add</button></form>
-  <p class="meta">The number is the due day of the following month: 10 means November's statement is due December 10.</p>`;
+  <p class="meta">The number is the due day of the following month: 10 means November's statement is due December 10.</p>
+  <h2>Bulk add</h2><form id="bulkf" class="panel"><p class="meta" style="margin-top:0">One item per line. Paste from Excel or type it, with commas or tabs between <b>item, category, how often, due day</b>. Only the item is required; the rest defaults to Other, Monthly, day 10.</p>
+  <textarea name="t" rows="7" required style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px" placeholder="Operating checking statement, Bank, Monthly, 10&#10;Amex statement, Credit card, Monthly, 12&#10;Toast weekly sales, Sales, Weekly, 3&#10;2026 1099 forms, Tax, Once"></textarea>
+  <div style="margin-top:8px"><button class="pri">Add all</button></div></form>
+  ${others.length?`<h2>Copy from another business</h2><form id="copyf" class="form panel" style="grid-template-columns:minmax(0,1fr) auto"><select name="src" aria-label="Copy list from">${others.map(o=>`<option value="${o.id}">${esc(o.name)} (${D.items.filter(x=>x.client_id===o.id&&x.active).length} items)</option>`).join('')}</select><button class="pri">Copy list</button></form><p class="meta">Adds that business's items here, skipping any this one already has.</p>`:''}`;
 }
 function people(c){
   const cm=D.memberships.filter(m=>m.role==='client'&&m.client_id===c.id),fm=D.memberships.filter(m=>m.role==='cpa'&&m.firm_id===c.firm_id);
@@ -300,6 +304,13 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=new Form
     if(r.error){S.auth.err=/Invalid login/i.test(r.error.message)?'That email and password don\'t match. First time? Choose "Create your password".':r.error.message;S.auth.ok='';return render()}
     if(!r.data.session){S.auth.err='';S.auth.ok='Check your email to confirm, then sign in.';return render()}return}
   const go=async(fn,msg)=>{busy(1);try{const r=await fn();if(r&&r.error)throw r.error;toast(msg);await load();render()}catch(err){toast(err.message||String(err))}finally{busy(0)}};
+  if(id==='bulkf'){const CATS=['Bank','Credit card','Loan','Payroll','Sales','Tax','Vendors','Other'];const have=new Set(D.items.filter(x=>x.client_id===c.id&&x.active).map(x=>x.name.toLowerCase()));const rows=[];
+    String(f.get('t')).split(/\r?\n/).forEach(l=>{const p=l.split(/\t|,/).map(x=>x.trim());const name=p[0];if(!name||have.has(name.toLowerCase()))return;have.add(name.toLowerCase());
+      const cat=CATS.find(k=>k.toLowerCase()===(p[1]||'').toLowerCase())||'Other';const fr=(p[2]||'').toLowerCase();const freq=fr.startsWith('w')?'Weekly':(fr.startsWith('o')||fr.startsWith('one'))?'Once':'Monthly';
+      rows.push({client_id:c.id,name,cat,freq,due_day:Math.min(28,Math.max(1,parseInt(p[3])||10)),once_period:freq==='Once'?S.per:null,sort:900+rows.length})});
+    if(!rows.length){toast('Nothing new to add');return}return go(()=>SB.from('items').insert(rows),'Added '+rows.length+' item'+(rows.length>1?'s':''))}
+  if(id==='copyf'){const have=new Set(D.items.filter(x=>x.client_id===c.id&&x.active).map(x=>x.name.toLowerCase()));const rows=D.items.filter(x=>x.client_id===f.get('src')&&x.active&&x.freq!=='Once'&&!have.has(x.name.toLowerCase())).map((x,n)=>({client_id:c.id,name:x.name,cat:x.cat,freq:x.freq,due_day:x.due_day,sort:800+n}));
+    if(!rows.length){toast('Nothing new to copy');return}return go(()=>SB.from('items').insert(rows),'Copied '+rows.length+' item'+(rows.length>1?'s':''))}
   if(id==='addf'){const freq=f.get('f');return go(()=>SB.from('items').insert({client_id:c.id,name:String(f.get('n')).trim(),cat:f.get('c'),freq,due_day:Math.min(28,Math.max(1,+f.get('d')||10)),once_period:freq==='Once'?S.per:null,sort:999}),freq==='Once'?'Added for '+mname(S.per):'Added')}
   if(id==='fold'){const n=String(f.get('n')).trim();if(!n)return;return go(()=>SB.from('folders').insert({client_id:c.id,name:n}),'Folder added')}
   if(id==='share')return go(()=>SB.from('memberships').insert({email:String(f.get('e')).trim().toLowerCase(),role:'client',client_id:c.id}),'Client access added');
