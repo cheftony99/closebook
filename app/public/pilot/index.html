@@ -137,7 +137,7 @@ function authView(){
   <label>Password<input name="p" type="password" autocomplete="${a.mode==='up'?'new-password':'current-password'}" minlength="8" required></label>
   ${a.err?`<div class="err" role="alert">${esc(a.err)}</div>`:''}${a.ok?`<div class="ok">${esc(a.ok)}</div>`:''}
   <button class="pri">${a.mode==='up'?'Create password and sign in':'Sign in'}</button></form>
-  <p class="meta" style="margin-top:14px">${a.mode==='up'?'Already set one up? <button class="lnk" data-act="amode" data-v="in">Sign in</button>':'First time? <button class="lnk" data-act="amode" data-v="up">Create your password</button>'}</p></div>`;
+  <p class="meta" style="margin-top:14px">${a.mode==='up'?'Already set one up? <button class="lnk" data-act="amode" data-v="in">Sign in</button>':'<b>First time here?</b><br><button style="width:100%;margin-top:8px;padding:12px;border:1.5px solid currentColor;border-radius:8px;background:transparent;font:inherit;font-weight:600;cursor:pointer" data-act="amode" data-v="up">Create your password</button>'}</p></div>`;
 }
 
 function rows(cid,p,cpa){
