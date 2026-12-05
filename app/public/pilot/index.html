@@ -140,16 +140,16 @@ function authView(){
   <p class="meta" style="margin-top:14px">${a.mode==='up'?'Already set one up? <button class="lnk" data-act="amode" data-v="in">Sign in</button>':'<b>First time here?</b><br><button style="width:100%;margin-top:8px;padding:12px;border:1.5px solid currentColor;border-radius:8px;background:transparent;font:inherit;font-weight:600;cursor:pointer" data-act="amode" data-v="up">Create your password</button>'}</p></div>`;
 }
 
-function rows(cid,p,cpa){
-  const closed=perOf(cid,p).status==='closed';
+function rows(cid,p,cpa,tag){
+  const closed=perOf(cid,p).status==='closed',T=tag?` data-c="${esc(cid)}" data-p="${esc(p)}"`:'';
   return expand(cid,p).map(x=>{const d=docOf(cid,p,x.key),k=esc(x.key);
     const file=d.file_path?`<div class="meta">▤ <button class="lnk" data-act="open" data-path="${esc(d.file_path)}">${esc(d.file_name)}</button> ${kb(d.file_size)} · ${esc(when(d.uploaded_at))}</div>`:'';
     let acts='';
     if(!closed){
       if(cpa){acts=d.status==='uploaded'||d.status==='na'?`<input id="n-${k}" placeholder="Note to client (optional)"><button data-act="return" data-k="${k}">Send back</button><button class="pri" data-act="accept" data-k="${k}">Accept</button>`:d.status==='accepted'?`<button data-act="unaccept" data-k="${k}">Undo</button>`:''}
-      else{acts=d.status==='accepted'?'':d.status==='uploaded'||d.status==='na'?`<button data-act="undo" data-k="${k}">${d.status==='na'?'Undo':'Replace'}</button>`:`<button data-act="na" data-k="${k}">Doesn't apply</button><label class="up">${d.status==='returned'?'Resend':'Upload'}<input type="file" data-up="${k}"></label>`}
+      else{acts=d.status==='accepted'?'':d.status==='uploaded'||d.status==='na'?`<button data-act="undo" data-k="${k}"${T}>${d.status==='na'?'Undo':'Replace'}</button>`:`<button data-act="na" data-k="${k}"${T}>Doesn't apply</button><label class="up">${d.status==='returned'?'Resend':'Upload'}<input type="file" ${tag?`data-up2="${esc(cid)}|${k}|${esc(p)}"`:`data-up="${k}"`}></label>`}
     }
-    return `<div class="row" ${!cpa&&!closed&&d.status!=='accepted'?`data-drop="${k}"`:''}><span class="chip c-${d.status}">${(cpa?CPALABEL:LABEL)[d.status]}</span><div><div>${esc(x.label)}</div><div class="meta">${esc(x.cat)} · due ${fmtD(x.dueAt)}</div>${file}${d.cpa_note&&d.status==='returned'?`<div class="note">↩ ${esc(d.cpa_note)}</div>`:''}</div><div class="ra">${acts}</div></div>`}).join('')||'<div class="empty">No checklist items yet.</div>';
+    return `<div class="row" ${!cpa&&!closed&&d.status!=='accepted'?`data-drop="${k}"${T}`:''}><span class="chip c-${d.status}">${(cpa?CPALABEL:LABEL)[d.status]}</span><div><div>${esc(x.label)}</div><div class="meta">${esc(x.cat)} · due ${fmtD(x.dueAt)}</div>${file}${d.cpa_note&&d.status==='returned'?`<div class="note">↩ ${esc(d.cpa_note)}</div>`:''}</div><div class="ra">${acts}</div></div>`}).join('')||'<div class="empty">No checklist items yet.</div>';
 }
 function periodsList(cid){return [...new Set([CUR,...D.periods.filter(x=>x.client_id===cid).map(x=>x.period),...D.docs.filter(x=>x.client_id===cid).map(x=>x.period)])].sort().reverse()}
 function delivs(cid,p,canAdd){
@@ -215,9 +215,15 @@ function clientView(){
   const tab=['todo','close','docs','vault'].includes(S.tab)?S.tab:'todo';
   const T=(v,l)=>`<button class="${tab===v?'on':''}" data-act="tab" data-v="${v}">${l}</button>`;
   if(tab==='todo')return todo(mine,T);
+  if(tab==='close'&&S.all&&mine.length>1){const p=S.per,pers=[...new Set(mine.flatMap(k=>periodsList(k.id)))].sort().reverse(),tt=mine.map(k=>tally(k.id,p)),owe=tt.reduce((a,t)=>a+t.owe,0),tot=tt.reduce((a,t)=>a+t.total,0);
+    return `<div class="hero"><div><h1>All businesses</h1><p>${owe?'Your CPA still needs '+owe+' item'+(owe===1?'':'s')+' for '+mname(p)+' across '+mine.length+' businesses.':'All caught up for '+mname(p)+'.'}</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><select id="bizsel" aria-label="Business" style="background:#fff;color:#111"><option value="__all" selected>All businesses</option>${mine.map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select><select id="per" aria-label="Month" style="background:#fff;color:#111">${pers.map(x=>`<option value="${x}" ${x===p?'selected':''}>${mname(x)}</option>`).join('')}</select></div></div>
+   <div style="text-align:right"><div class="big">${tot-owe}/${tot}</div><div>sent</div></div></div>
+  <div class="tabs">${T('todo','My to-dos')}${T('close','Checklist')}${T('docs','Documents')}${T('vault','Vault')}</div>
+  <p class="meta">Drag a file onto a line, or tap Upload.</p>${mine.map((k,i)=>`<h2>${esc(k.name)} <span class="meta" style="font-weight:400">${tt[i].owe?tt[i].owe+' to send':'all sent'}</span></h2><div class="list">${rows(k.id,p,false,true)}</div>`).join('')}`}
   const c=cli(),p=S.per,P=perOf(c.id,p),t=tally(c.id,p),last=periodsList(c.id).find(x=>perOf(c.id,x).status==='closed');
   return `<div class="hero"><div><h1>${esc(c.name)}</h1><p>${P.status==='closed'?mname(p)+' is closed and filed.':t.owe?'Your CPA still needs '+t.owe+' item'+(t.owe===1?'':'s')+' for '+mname(p)+'.':'All caught up for '+mname(p)+'.'}</p>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${mine.length>1?`<select id="bizsel" aria-label="Business" style="background:#fff;color:#111">${mine.map(k=>`<option value="${esc(k.id)}" ${k.id===c.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select>`:''}<select id="per" aria-label="Month" style="background:#fff;color:#111">${periodsList(c.id).map(x=>`<option value="${x}" ${x===p?'selected':''}>${mname(x)}</option>`).join('')}</select></div></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${mine.length>1?`<select id="bizsel" aria-label="Business" style="background:#fff;color:#111">${tab==='close'?'<option value="__all">All businesses</option>':''}${mine.map(k=>`<option value="${esc(k.id)}" ${k.id===c.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select>`:''}<select id="per" aria-label="Month" style="background:#fff;color:#111">${periodsList(c.id).map(x=>`<option value="${x}" ${x===p?'selected':''}>${mname(x)}</option>`).join('')}</select></div></div>
    <div style="text-align:right"><div class="big">${t.total-t.owe}/${t.total}</div><div>sent</div></div></div>
   <div class="tabs">${T('todo','My to-dos')}${T('close','Checklist')}${T('docs','Documents')}${T('vault','Vault')}</div>
   ${tab==='docs'?docsView(c.id):tab==='vault'?vault(c.id):`<p class="meta">Drag a file onto a line, or tap Upload.</p><div class="list">${rows(c.id,p,false)}</div>
@@ -279,10 +285,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   if(a==='df'){S.df=b.dataset.v;return render()}
   if(a==='tsort'){const k=b.dataset.k;S.ts={k,dir:S.ts.k===k?-S.ts.dir:1};return render()}
   if(a==='tf'){S.tf=b.dataset.v;return render()}
-  if(a==='tb'){S.tb=b.dataset.v||null;if(S.tb)S.cid=S.tb;return render()}
+  if(a==='tb'){S.tb=b.dataset.v||null;if(S.tb){S.cid=S.tb;S.all=false}else S.all=true;return render()}
   if(a==='open')return openPath(b.dataset.path);
   if(a==='fopen'){const f=D.files.find(x=>x.id===b.dataset.id);if(!f)return;openPath(f.file_path);if(f.uploaded_role!==S.view&&!f.seen_by_other){await SB.from('files').update({seen_by_other:true}).eq('id',f.id);f.seen_by_other=true;render()}return}
-  const key=b.dataset.k,cid=b.dataset.c||c?.id,per=b.dataset.c?CUR:p,label=()=>(expand(cid,per).find(x=>x.key===key)||{}).label||'item';
+  const key=b.dataset.k,cid=b.dataset.c||c?.id,per=b.dataset.p||(b.dataset.c?CUR:p),label=()=>(expand(cid,per).find(x=>x.key===key)||{}).label||'item';
   if(a==='accept')return setDoc(cid,per,key,{status:'accepted',cpa_note:null},'CPA accepted '+label());
   if(a==='return'){const n=(document.getElementById('n-'+key)||{}).value||'Please re-send this document.';return setDoc(cid,per,key,{status:'returned',cpa_note:n},'CPA sent back '+label())}
   if(a==='unaccept')return setDoc(cid,per,key,{status:'uploaded'},'CPA reopened '+label());
@@ -297,9 +303,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
 });
 document.addEventListener('change',async e=>{const el=e.target;const c=D&&cli();
   if(el.id==='per'){S.per=el.value;return render()}
-  if(el.id==='bizsel'){S.cid=el.value;S.per=CUR;return render()}
+  if(el.id==='bizsel'){if(el.value==='__all')S.all=true;else{S.all=false;S.cid=el.value}S.per=CUR;return render()}
   if(el.dataset.up&&el.files[0])return upload(c.id,S.per,el.dataset.up,el.files[0]);
-  if(el.dataset.up2&&el.files[0]){const[cid,key]=el.dataset.up2.split('|');return upload(cid,CUR,key,el.files[0])}
+  if(el.dataset.up2&&el.files[0]){const[cid,key,pp]=el.dataset.up2.split('|');return upload(cid,pp||CUR,key,el.files[0])}
   if(el.id==='docin'&&el.files.length)return addFiles([...el.files]);
   if(el.dataset.mv){busy(1);const r=await SB.from('files').update({folder:el.value}).eq('id',el.dataset.mv);busy(0);if(r.error)return toast(r.error.message);toast('Moved to '+el.value);await load();render();return}
   if(el.id==='dfile'&&el.files[0]){const f=el.files[0],type=$('#dtype').value;busy(1);try{const path=`${c.id}/${S.per}/deliverables/${Date.now()}-${safe(f.name)}`;const up=await SB.storage.from(BUCKET).upload(path,f,{contentType:f.type||undefined});if(up.error)throw up.error;const r=await SB.from('deliverables').insert({client_id:c.id,period:S.per,type,file_path:path,file_name:f.name,created_by:S.me});if(r.error)throw r.error;await log(c.id,'CPA posted '+type+' for '+mname(S.per));toast('Posted');await load();render()}catch(err){toast(err.message||String(err))}finally{busy(0)}}
@@ -326,7 +332,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=new Form
 document.addEventListener('dragover',e=>{const t=e.target.closest('[data-drop],[data-fdrop]');if(t){e.preventDefault();t.classList.add('drag')}});
 document.addEventListener('dragleave',e=>{const t=e.target.closest('[data-drop],[data-fdrop]');if(t)t.classList.remove('drag')});
 document.addEventListener('drop',e=>{const t=e.target.closest('[data-drop],[data-fdrop]');if(!t)return;e.preventDefault();t.classList.remove('drag');const fl=e.dataTransfer.files;if(!fl.length)return;
-  if(t.dataset.fdrop)return addFiles([...fl]);upload(cli().id,S.per,t.dataset.drop,fl[0])});
+  if(t.dataset.fdrop)return addFiles([...fl]);upload(t.dataset.c||cli().id,t.dataset.p||S.per,t.dataset.drop,fl[0])});
 
 let started=false;
 SB.auth.onAuthStateChange((ev,session)=>{const em=session?.user?.email?.toLowerCase()||null;
