@@ -296,7 +296,7 @@ document.addEventListener('change',async e=>{const el=e.target;const c=D&&cli();
 });
 document.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),id=e.target.id,c=D&&cli();
   if(id==='authf'){const email=String(f.get('e')).trim().toLowerCase(),password=String(f.get('p'));S.auth.email=email;busy(1);
-    const r=S.auth.mode==='up'?await SB.auth.signUp({email,password}):await SB.auth.signInWithPassword({email,password});busy(0);
+    const r=S.auth.mode==='up'?await SB.auth.signUp({email,password,options:{emailRedirectTo:'https://app.closebookhq.com/pilot/'}}):await SB.auth.signInWithPassword({email,password});busy(0);
     if(r.error){S.auth.err=/Invalid login/i.test(r.error.message)?'That email and password don\'t match. First time? Choose "Create your password".':r.error.message;S.auth.ok='';return render()}
     if(!r.data.session){S.auth.err='';S.auth.ok='Check your email to confirm, then sign in.';return render()}return}
   const go=async(fn,msg)=>{busy(1);try{const r=await fn();if(r&&r.error)throw r.error;toast(msg);await load();render()}catch(err){toast(err.message||String(err))}finally{busy(0)}};
