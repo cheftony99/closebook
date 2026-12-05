@@ -227,6 +227,11 @@ function todo(mine,T){
   const SO={returned:0,requested:1,uploaded:2,na:2,accepted:3};
   let R=mine.flatMap(k=>expand(k.id,CUR).map(x=>({k,x,d:docOf(k.id,CUR,x.key)})));
   const owe=R.filter(r=>r.d.status==='requested'||r.d.status==='returned').length,wait=R.filter(r=>r.d.status==='uploaded'||r.d.status==='na').length,done=R.filter(r=>r.d.status==='accepted').length;
+  const isOwe=r=>r.d.status==='requested'||r.d.status==='returned';
+  if(S.tb&&!mine.some(k=>k.id===S.tb))S.tb=null;
+  const bizBar=mine.length>1?`<div class="tabs" style="margin-top:0" aria-label="Business"><button class="${!S.tb?'on':''}" data-act="tb" data-v="">All businesses <b>${owe}</b></button>${mine.map(k=>`<button class="${S.tb===k.id?'on':''}" data-act="tb" data-v="${esc(k.id)}">${esc(k.name)} <b>${R.filter(r=>r.k.id===k.id&&isOwe(r)).length}</b></button>`).join('')}</div>`:'';
+  if(S.tb)R=R.filter(r=>r.k.id===S.tb);
+  const owe2=R.filter(isOwe).length,wait2=R.filter(r=>r.d.status==='uploaded'||r.d.status==='na').length,done2=R.filter(r=>r.d.status==='accepted').length;
   const F=S.tf;R=R.filter(r=>{const s=r.d.status;return F==='open'?s!=='accepted':F==='send'?(s==='requested'||s==='returned'):F==='wait'?(s==='uploaded'||s==='na'):s==='accepted'});
   const so=S.ts,key={due:r=>+r.x.dueAt,biz:r=>r.k.name,item:r=>r.x.label,status:r=>SO[r.d.status]*1e13+(+r.x.dueAt)};
   R.sort((a,b)=>{const A=key[so.k](a),B=key[so.k](b);return (A<B?-1:A>B?1:0)*so.dir||(a.x.dueAt-b.x.dueAt)});
@@ -234,7 +239,7 @@ function todo(mine,T){
   const pill=(v,l,n)=>`<button class="${F===v?'on':''}" data-act="tf" data-v="${v}">${l} <b>${n}</b></button>`;
   return `<div class="hero"><div><h1>${owe?`You have ${owe} thing${owe===1?'':'s'} to send`:'You\'re all caught up'}</h1><p>${mname(CUR)} · ${mine.length} business${mine.length===1?'':'es'}. Items come off this list when your CPA accepts them.</p></div><div style="text-align:right"><div class="big">${owe}</div><div>left to send</div></div></div>
   <div class="tabs">${T('todo','My to-dos')}${T('close','Checklist')}${T('docs','Documents')}${T('vault','Vault')}</div>
-  <div class="tabs" style="margin-top:0">${pill('open','Everything open',owe+wait)}${pill('send','I need to send',owe)}${pill('wait','Waiting on CPA',wait)}${pill('done','Accepted',done)}</div>
+  ${bizBar}<div class="tabs" style="margin-top:0">${pill('open','Everything open',owe2+wait2)}${pill('send','I need to send',owe2)}${pill('wait','Waiting on CPA',wait2)}${pill('done','Accepted',done2)}</div>
   ${R.length?`<table class="todo"><thead><tr>${th('status','Status')}${th('item','What to send')}${th('biz','Business')}${th('due','Due')}<th></th></tr></thead><tbody>${R.map(({k,x,d})=>{const n=Math.round((x.dueAt-TODAY)/864e5),late=n<0&&(d.status==='requested'||d.status==='returned'),kk=esc(k.id)+'|'+esc(x.key);
    const act=d.status==='requested'||d.status==='returned'?`<button data-act="na" data-c="${esc(k.id)}" data-k="${esc(x.key)}">N/A</button><label class="up">${d.status==='returned'?'Resend':'Upload'}<input type="file" data-up2="${kk}"></label>`:d.status==='accepted'?'<span class="meta">Done ✓</span>':`<button data-act="undo" data-c="${esc(k.id)}" data-k="${esc(x.key)}">${d.status==='na'?'Undo':'Replace'}</button>`;
    return `<tr><td data-l="Status"><span class="chip c-${d.status}">${LABEL[d.status]}</span></td><td data-l="What to send"><b>${esc(x.label)}</b>${d.status==='returned'&&d.cpa_note?`<div class="note">CPA: ${esc(d.cpa_note)}</div>`:''}</td><td data-l="Business">${esc(k.name)}</td><td data-l="Due" class="${late?'late':''}"><span class="d">${fmtD(x.dueAt)}</span><div class="meta">${late?Math.abs(n)+' day'+(Math.abs(n)===1?'':'s')+' late':d.status==='requested'?'in '+n+' day'+(n===1?'':'s'):''}</div></td><td data-l=""><div class="ra">${act}</div></td></tr>`}).join('')}</tbody></table>`:`<div class="empty panel">${F==='send'?'Nothing left to send.':'Nothing here.'}</div>`}`;
@@ -274,6 +279,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   if(a==='df'){S.df=b.dataset.v;return render()}
   if(a==='tsort'){const k=b.dataset.k;S.ts={k,dir:S.ts.k===k?-S.ts.dir:1};return render()}
   if(a==='tf'){S.tf=b.dataset.v;return render()}
+  if(a==='tb'){S.tb=b.dataset.v||null;if(S.tb)S.cid=S.tb;return render()}
   if(a==='open')return openPath(b.dataset.path);
   if(a==='fopen'){const f=D.files.find(x=>x.id===b.dataset.id);if(!f)return;openPath(f.file_path);if(f.uploaded_role!==S.view&&!f.seen_by_other){await SB.from('files').update({seen_by_other:true}).eq('id',f.id);f.seen_by_other=true;render()}return}
   const key=b.dataset.k,cid=b.dataset.c||c?.id,per=b.dataset.c?CUR:p,label=()=>(expand(cid,per).find(x=>x.key===key)||{}).label||'item';
