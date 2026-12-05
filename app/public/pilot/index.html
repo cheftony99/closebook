@@ -311,8 +311,11 @@ document.addEventListener('dragleave',e=>{const t=e.target.closest('[data-drop],
 document.addEventListener('drop',e=>{const t=e.target.closest('[data-drop],[data-fdrop]');if(!t)return;e.preventDefault();t.classList.remove('drag');const fl=e.dataTransfer.files;if(!fl.length)return;
   if(t.dataset.fdrop)return addFiles([...fl]);upload(cli().id,S.per,t.dataset.drop,fl[0])});
 
-SB.auth.onAuthStateChange((ev,session)=>{const em=session?.user?.email?.toLowerCase()||null;if(em===S.me&&ev!=='SIGNED_IN')return;S.me=em;D=null;S.view=null;S.cid=null;
-  if(!em){S.auth={mode:'in'};render();return}setTimeout(refresh,0)});
+let started=false;
+SB.auth.onAuthStateChange((ev,session)=>{const em=session?.user?.email?.toLowerCase()||null;
+  if(started&&em===S.me)return;started=true;
+  const changed=em!==S.me;S.me=em;if(changed){D=null;S.view=null;S.cid=null}
+  if(!em){S.auth=S.auth&&S.auth.ok?S.auth:{mode:'in'};render();return}setTimeout(refresh,0)});
 }
 </script>
 </body></html>
