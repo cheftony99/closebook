@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product tour — CloseBook</title>
+<link rel="canonical" href="https://closebookhq.com/tour/">
+<meta name="description" content="A screen-by-screen tour of CloseBook: the firm dashboard, one-click review, the to-do list builder, month close, the client's to-do list, AI filing and security.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Same system as the sales page: black and white plus one mint field; Space Grotesk headlines, Inter text.
+   Tour layout: each feature is a screenshot in a mint frame beside its explainer, sides alternating. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f0f);--ink:light-dark(#111312,#f1f2f1);--mut:light-dark(#59605c,#9aa19e);--line:light-dark(#e3e7e4,#262928);--soft:light-dark(#f4f7f5,#161817);--mint:#b8f5d0;--mintd:light-dark(#0f6b3d,#b8f5d0);--blue:light-dark(#1f5fbf,#8ab4ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.02em}h2{font-size:clamp(30px,3.8vw,44px);letter-spacing:-.01em}h3{font-size:clamp(24px,2.4vw,30px);line-height:1.15}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,104px) 0}.soft{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;text-decoration:none;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif}
+.btn.pri{background:var(--ink);color:var(--bg)}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;gap:10px;align-items:center;font:700 21px "Space Grotesk",sans-serif;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--mint);color:#111;display:grid;place-items:center;font-style:normal;font-size:16px}
+.logo small{font:500 13px Inter;color:var(--mut)}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}.links a{text-decoration:none;color:var(--mut)}.links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.kicker{font-weight:600;color:var(--mintd);margin-bottom:12px;font-size:15px}
+.top{padding-block:clamp(48px,7vw,88px) clamp(28px,4vw,44px);max-width:52em}
+.top p{font-size:clamp(18px,1.6vw,20px);color:var(--mut);margin:20px 0 28px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.jump a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500}
+.jump a:hover{border-color:var(--ink)}
+.month{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:8px;border-top:3px solid var(--ink)}
+.month div{padding:18px 18px 0 0}.month b{font:700 15px "Space Grotesk";display:block;margin-bottom:6px}.month span{color:var(--mut);font-size:15.5px;display:block}
+.part{margin-bottom:clamp(32px,5vw,56px);max-width:44em}.part p{color:var(--mut);margin-top:14px;font-size:18px}
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,48px)}
+.feat+.feat{border-top:1px solid var(--line)}
+.feat.flip .shot{order:2}
+.shot{background:var(--mint);border-radius:24px;padding:clamp(14px,2.4vw,28px)}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 26px 50px -28px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.07);background:#fff}
+.shot.phone{display:grid;place-items:center}.shot.phone img{max-width:300px;border-radius:30px;border:9px solid #111}
+.txt .step{font:700 14px "Space Grotesk";color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.txt p{color:var(--mut);margin-top:14px}
+.txt ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.txt li{padding-left:28px;position:relative}.txt li:before{content:"✓";position:absolute;left:0;color:var(--mintd);font-weight:700}
+.txt li b{font-weight:600}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;font-family:Inter}
+.note{margin-top:16px;font-size:14.5px;color:var(--mut);border-left:3px solid var(--mint);padding-left:12px}
+.sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.sec div{padding:16px 0;border-top:1px solid var(--line)}.sec b{display:block}.sec span{color:var(--mut);font-size:15.5px}
+.final{background:var(--mint);color:#111;border-radius:28px;padding:clamp(32px,5vw,64px);display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.final p{margin-top:12px;font-size:18px;max-width:34em}
+.final .btn{border-color:#111;color:#111;background:transparent}.final .btn.pri{background:#111;color:#fff}
+footer{padding:36px 0 48px;color:var(--mut);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}.feat{grid-template-columns:1fr}.feat.flip .shot{order:0}.month{grid-template-columns:1fr 1fr}.sec{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.logo small{display:none}.month,.sec{grid-template-columns:1fr}}
+</style></head><body>
+
+<nav><div class="wrap">
+  <a class="logo" href="/"><i>✓</i><span>CloseBook <small>by TechyChef</small></span></a>
+  <div class="links"><a href="#cpa">For CPAs</a><a href="#owners">For businesses</a><a href="#auto">Automation</a><a href="#security">Security</a><a href="/#pricing">Pricing</a></div>
+  <a class="btn pri" href="/#start">Get early access</a>
+</div></nav>
+
+<header class="wrap"><div class="top">
+  <div class="kicker">Product tour</div>
+  <h1>See CloseBook, screen by screen.</h1>
+  <p>This is the whole product, from both sides of the desk: what your firm sees, what your clients see, and what runs on its own in between. Every screenshot comes from the live demo, which you can open yourself with no sign-up.</p>
+  <div class="ctas"><a class="btn pri" href="https://app.closebookhq.com/#try" target="_blank" rel="noopener">Open the live demo</a><a class="btn" href="/#start">Get early access</a></div>
+  <div class="jump"><a href="#month">A month in CloseBook</a><a href="#cpa">For the CPA firm</a><a href="#owners">For the business owner</a><a href="#auto">Automation</a><a href="#security">Security</a></div>
+</div></header>
+
+<section class="band soft" id="month"><div class="wrap">
+  <div class="part"><div class="kicker">How a month runs</div><h2>One checklist, start to finish.</h2>
+  <p>CloseBook is built around a single shared checklist per business, per month. Both sides look at the same list, so there is never a question about what's still missing.</p></div>
+  <div class="month">
+    <div><b>1st of the month</b><span>Last month's checklist opens for every client automatically, built from the to-do list your firm set up.</span></div>
+    <div><b>All month</b><span>Clients upload each statement onto its own line of the checklist, so every file arrives already matched. Forwarded emails and connections fill in the rest.</span></div>
+    <div><b>As files land</b><span>Your team accepts or sends back each item. Accepted items drop off the client's to-do list.</span></div>
+    <div><b>Due day</b><span>Anything late is flagged in red on both sides, with a one-click reminder for your team.</span></div>
+    <div><b>Close</b><span>You close the month, post the P&amp;L and reports, and everything is locked in the client's vault.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="cpa"><div class="wrap">
+  <div class="part"><div class="kicker">For the CPA firm</div><h2>Every client's month, on one screen.</h2>
+  <p>Your team stops asking where things are. They open CloseBook, see what's waiting, and work through it.</p></div>
+
+  <div class="feat">
+    <div class="shot"><img src="img/dashboard.webp" width="2560" height="1600" alt="Firm view: a list of clients with progress bars on the left, and the selected client's month with counts of items owed, waiting and accepted." loading="lazy"></div>
+    <div class="txt"><div class="step">Firm dashboard</div><h3>Know where every client stands at a glance.</h3>
+      <p>Every client is listed on the left with a progress bar for the current month and a count of what's waiting for your review. Pick one and the full month opens on the right.</p>
+      <ul><li><b>Four numbers per client:</b> owed by the client, waiting on you, accepted, and total for the month.</li>
+      <li><b>Month picker</b> to look back at any earlier month.</li>
+      <li><b>Client link</b> you can copy and send, or open the portal exactly as your client sees it.</li></ul></div>
+  </div>
+
+  <div class="feat flip">
+    <div class="shot"><img src="img/review.webp" width="1740" height="1200" alt="Checklist rows with status chips: Accepted, To review with Send back and Accept buttons, Requested with a Remind button, and Sent back with the CPA's note." loading="lazy"></div>
+    <div class="txt"><div class="step">Review</div><h3>Accept, send back, or remind, in one click.</h3>
+      <p>Every item on the checklist shows its status, the file that came in, and where it came from. Open the file, then decide.</p>
+      <ul><li><b>Accept</b> and the item leaves the client's to-do list right away.</li>
+      <li><b>Send back</b> with a short note ("pages 3–4 are missing") and it goes back on their list in red.</li>
+      <li><b>Remind</b> nudges the client about anything still outstanding.</li>
+      <li>Every action is recorded in the client's activity log.</li></ul></div>
+  </div>
+
+  <div class="feat">
+    <div class="shot"><img src="img/builder.webp" width="1740" height="1520" alt="To-do list builder with quick-start sets, copy from another client, and the current list of monthly and weekly items with due days." loading="lazy"></div>
+    <div class="txt"><div class="step">To-do list builder</div><h3>Set up a client's list once. It repeats itself.</h3>
+      <p>Each client gets their own list of what to send. Monthly items appear every month, weekly items every week, and one-time items (like 1099s) only in the month you add them.</p>
+      <ul><li><b>Quick-start sets</b> for restaurants, real estate LLCs and professional practices.</li>
+      <li><b>Copy a list</b> from a similar client in one click.</li>
+      <li><b>Bulk add:</b> paste a list straight from Excel, one item per line.</li>
+      <li><b>Due day</b> per item, so a bank statement can be due the 10th and a sales tax filing the 20th.</li></ul></div>
+  </div>
+
+  <div class="feat flip">
+    <div class="shot"><img src="img/closed.webp" width="1740" height="660" alt="A closed month banner with a Reopen month button, and posted Profit and Loss, Balance sheet and Bank reconciliations files." loading="lazy"></div>
+    <div class="txt"><div class="step">Month close</div><h3>Close the month and hand back the financials.</h3>
+      <p>When everything is in, close the month. The documents are locked so nothing changes after the fact, and the reports you post land in your client's vault.</p>
+      <ul><li><b>Post reports:</b> P&amp;L, balance sheet, bank reconciliations, general ledger and more.</li>
+      <li><b>Locked when closed.</b> Neither side can change a closed month's documents.</li>
+      <li><b>Reopen</b> any month if you need to make a correction.</li></ul></div>
+  </div>
+
+  <div class="feat">
+    <div class="shot"><img src="img/branding.webp" width="1740" height="520" alt="Firm branding settings with firm name and accent color fields." loading="lazy"></div>
+    <div class="txt"><div class="step">Your brand</div><h3>Your clients see your firm, not ours.</h3>
+      <p>Set your firm's name and color and the client portal carries them. To your clients, it's your firm's portal.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="owners"><div class="wrap">
+  <div class="part"><div class="kicker">For the business owner</div><h2>One list of what you owe your CPA. That's it.</h2>
+  <p>No hunting through email to figure out what's missing. Your clients open one page and it tells them exactly what to send, for every business they own.</p></div>
+
+  <div class="feat">
+    <div class="shot"><img src="img/client-todo.webp" width="2560" height="1640" alt="Client to-do list: a mint banner saying Tony has 13 things to send, filters, and a sortable table of items with status, business, due date and upload buttons." loading="lazy"></div>
+    <div class="txt"><div class="step">My to-dos</div><h3>Items come off the list when the CPA accepts them.</h3>
+      <p>One list across every business the client owns. Each line says what to send, for which business, and when it's due, with an Upload button right there.</p>
+      <ul><li><b>Sort any column:</b> status, item, business or due date.</li>
+      <li><b>Filter</b> to what they still need to send, what's waiting on the CPA, or what's done.</li>
+      <li><b>Switch businesses</b> or see them all stacked together.</li>
+      <li><b>Late items</b> show in red with how many days late.</li>
+      <li><b>Sent back?</b> The CPA's note shows right on the line, with a Resend button.</li></ul></div>
+  </div>
+
+  <div class="feat flip">
+    <div class="shot phone"><img src="img/mobile.webp" width="780" height="1520" alt="The client to-do list on a phone, with status, item, business, due date and an Upload button on each card." loading="lazy"></div>
+    <div class="txt"><div class="step">On a phone</div><h3>Snap a receipt. Upload a statement. From anywhere.</h3>
+      <p>The whole portal works on a phone with nothing to install. Tap Upload and choose a file or take a picture with the camera.</p>
+      <ul><li>PDFs, photos and spreadsheets all work.</li>
+      <li>Drag and drop on a computer, tap to upload on a phone.</li>
+      <li>Wrong file? Replace it until the CPA accepts it.</li></ul></div>
+  </div>
+
+  <div class="feat">
+    <div class="shot"><img src="img/documents.webp" width="1740" height="1280" alt="Documents tab with folder filters for receipts, tax notices, contracts and insurance, a drop zone, and file cards." loading="lazy"></div>
+    <div class="txt"><div class="step">Documents</div><h3>A home for everything that isn't a monthly statement.</h3>
+      <p>Receipts, IRS letters, leases, insurance policies. Clients drop them in, sorted into folders, and the CPA sees them too.</p>
+      <ul><li><b>Folders</b> for receipts, tax notices, contracts and insurance, plus any you add.</li>
+      <li><b>New file badges</b> so each side knows what the other just added.</li>
+      <li><b>The vault</b> keeps every closed month with its statements and reports, one tap away.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="auto"><div class="wrap">
+  <div class="part"><div class="kicker">Automation</div><h2>The statements that send themselves.</h2>
+  <p>Most monthly statements never need a person to upload them. CloseBook pulls them in, reads them, and files them on the checklist. Your team still has the final say on every item.</p></div>
+
+  <div class="feat">
+    <div class="shot"><img src="img/ai-inbox.webp" width="1740" height="1760" alt="AI inbox: a per-client statement email address, a held email from an unknown sender, approved senders, and a log of documents the AI read with match confidence." loading="lazy"></div>
+    <div class="txt"><div class="step">Statement inbox and AI filing <span class="tag">Early access</span></div><h3>Forward an email. The AI files it.</h3>
+      <p>Each client gets their own statement address. Card, vendor and tax emails can go straight there, or the client just forwards a statement.</p>
+      <ul><li><b>Reads every document:</b> what it is, which account, which period.</li>
+      <li><b>Matches it to the checklist</b> and shows how confident it is.</li>
+      <li><b>Flags problems:</b> missing pages, wrong month, wrong account.</li>
+      <li><b>Anything it can't match</b> goes to Documents instead of the checklist.</li></ul></div>
+  </div>
+
+  <div class="feat flip">
+    <div class="shot"><img src="img/connections.webp" width="2560" height="1800" alt="Client Connections tab with the statement inbox address, approved senders, and connected accounts." loading="lazy"></div>
+    <div class="txt"><div class="step">Connections <span class="tag">Early access</span></div><h3>Connect once. Statements come in every month.</h3>
+      <p>Clients connect their bank, POS and payroll accounts one time. Statements and reports arrive automatically and show up as "Arrives automatically" on the checklist.</p>
+      <ul><li><b>Read-only bank links</b> that can fetch statements and can never move money.</li>
+      <li><b>POS and payroll</b> sales summaries and payroll registers on their own schedule.</li></ul></div>
+  </div>
+
+  <div class="feat">
+    <div class="shot"><img src="img/senders.webp" width="1740" height="960" alt="Approved senders list with email addresses and labels, and a form to approve a new sender." loading="lazy"></div>
+    <div class="txt"><div class="step">Approved senders</div><h3>Nobody can slip a file into the books.</h3>
+      <p>The statement inbox only files email from senders on the client's approved list. Anything else is held for the CPA to look at, and nothing is filed until someone approves it.</p>
+      <ul><li>Approve a whole company domain or a single address.</li>
+      <li>Held emails show who sent them and why they were held.</li></ul></div>
+  </div>
+  <p class="note">Features marked Early access are being rolled out with our founding firms. The demo shows how they work with sample data.</p>
+</div></section>
+
+<section class="band soft" id="security"><div class="wrap">
+  <div class="part"><div class="kicker">Security</div><h2>Built for bank statements from day one.</h2></div>
+  <div class="sec">
+    <div><b>Firm-only access</b><span>A firm sees only its own clients. A client sees only their own businesses. The database enforces this, not just the screen.</span></div>
+    <div><b>Private file storage</b><span>Files are encrypted and only open through links that expire in minutes.</span></div>
+    <div><b>Verified accounts</b><span>Every account is tied to a confirmed email address that the firm has added.</span></div>
+    <div><b>Locked months</b><span>Once a month is closed, its documents can't be changed by anyone.</span></div>
+    <div><b>Only the CPA accepts</b><span>Clients can upload and replace files, but only the firm can accept them.</span></div>
+    <div><b>Full activity log</b><span>Every upload, acceptance and send-back is recorded with who and when.</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="final">
+    <div><h2>Try it with sample clients.</h2><p>The live demo opens as a CPA firm or as a business owner with sample accounts. Click around, upload a file, accept it, close a month.</p></div>
+    <div class="ctas"><a class="btn pri" href="https://app.closebookhq.com/#try" target="_blank" rel="noopener">Open the live demo</a><a class="btn" href="/#start">Get early access</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 CloseBook by TechyChef · closebookhq.com</span><span><a href="/">Home</a> · <a href="/#pricing">Pricing</a> · <a href="/#faq">FAQ</a></span></div></footer>
+</body></html>
