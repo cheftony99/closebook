@@ -73,7 +73,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-const CUR=(()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return ymd(d)})();
+const CUR0=(()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return ymd(d)})();let CUR=CUR0;
 const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
 const mname=p=>{const[y,m]=p.split('-').map(Number);return new Date(y,m-1,1).toLocaleString('en-US',{month:'long',year:'numeric'})};
 const fmtD=d=>d.toLocaleString('en-US',{month:'short',day:'numeric'});
@@ -118,7 +118,7 @@ async function load(){
   if(S.view==='client'&&!D.clientIds.length&&D.cpaFirms.length)S.view='cpa';
   if(!S.cid||!D.clients.some(c=>c.id===S.cid))S.cid=(S.view==='client'?myClients()[0]:D.clients[0])?.id||null;
 }
-async function refresh(){try{busy(1);await load();render()}catch(e){toast('Could not load: '+(e.message||e))}finally{busy(0)}}
+async function refresh(){try{busy(1);await load();const op=D.periods.filter(x=>x.status==='open').map(x=>x.period).sort().pop();const nc=op&&op>CUR0?op:CUR0;if(nc!==CUR){if(S.per===CUR)S.per=nc;CUR=nc}render()}catch(e){toast('Could not load: '+(e.message||e))}finally{busy(0)}}
 
 function render(){
   const firm=D&&D.firms[0];$('#firmname').textContent=firm?'· '+firm.name:'';
