@@ -1,0 +1,6 @@
+# Cloudflare Workers html_handling issues 307s for trailing-slash canonicalization.
+# These explicit rules make the same hops permanent 301s for search engines.
+/tour /tour/ 301
+/blog /blog/ 301
+/blog/stop-chasing-clients-for-bank-statements /blog/stop-chasing-clients-for-bank-statements/ 301
+/blog/month-end-close-checklist /blog/month-end-close-checklist/ 301

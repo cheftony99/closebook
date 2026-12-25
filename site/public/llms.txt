@@ -1,0 +1,37 @@
+# CloseBook
+
+> CloseBook by TechyChef is the monthly close portal for CPAs and their clients (closebookhq.com). CPA firms and their business clients share one monthly checklist. Clients see what is left to send. Statements can arrive by upload, email, or bank auto-pull; AI files them; the firm accepts or sends them back.
+
+CloseBook is priced per firm, not per seat. It is always free for clients. Unlimited staff is included on every firm plan.
+
+## Features
+
+- Shared monthly checklist for the firm and each business client
+- Client to-do list across every business an owner has, with due dates
+- AI filing that identifies the institution, account last four, and statement period
+- Flags for missing pages, wrong month, or a balance that does not carry forward
+- Reminders for only the items still missing
+- Month close and a vault of statements, P&L, balance sheet, and reconciliations
+- Firm branding on the client portal
+- One-time-code sign-in; clients do not need a password
+- Upload, email-in, and read-only bank/POS/payroll auto-pull
+
+## Pricing (USD, per month)
+
+- Business: $19 — for an owner; up to 3 businesses
+- Solo firm: $49 — up to 25 business clients
+- Growing firm: $129 — up to 100 business clients
+- Firm: $249 — up to 250 clients, then $1 per client
+- Yearly billing: 2 months free
+- Bank auto-pull add-on: $3 per connected bank account per month
+- Founding firm offer: the first 25 firms get 50% off for their first year
+
+## Key URLs
+
+- Home: https://closebookhq.com/
+- Product tour: https://closebookhq.com/tour/
+- Pricing: https://closebookhq.com/#pricing
+- FAQ: https://closebookhq.com/#faq
+- Blog: https://closebookhq.com/blog/
+- Live demo: https://app.closebookhq.com/#try
+- Sitemap: https://closebookhq.com/sitemap.xml
